@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MTYA · “马”上出色</title><meta name="description" content="下课了，去试色？摸摸鬃毛，拉拉尾巴，再和 MTYA 小马击个掌。">
+<style>
+*{box-sizing:border-box}
+:root{--pine:#123e32;--rose:#ff9eae;--cream:#fffceb;--ink:#153b2f;--accent:#fc667b}
+body{margin:0;background:#f6f2df;display:grid;place-items:center;min-height:100vh;min-height:100dvh;color:var(--pine);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+main{touch-action:none;user-select:none;width:min(100vw,133.333vh);width:min(100vw,133.333dvh);aspect-ratio:4/3;position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;background:#b9bd99}
+.photo{position:absolute;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;z-index:-1}
+button{position:relative;cursor:pointer;border:0;padding:0;color:inherit;background:none;font-family:inherit;font-size:inherit;font-weight:800;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:.3cqw solid var(--cream);outline-offset:.35cqw;border-radius:1cqw}
+button:active{scale:.95}
+svg{display:block;overflow:visible}
+.word{position:absolute;left:4.26%;top:5.2%;letter-spacing:.12cqw;font:1000 4.28cqw/1 "Century Gothic","Arial Black","Arial",sans-serif;-webkit-text-stroke:.105cqw var(--pine)}
+.word svg{width:2.37cqw;position:absolute;right:-2.55cqw;top:-.24cqw;transform:rotate(14deg)}
+.tools{position:absolute;right:4.2%;top:5.4%;display:flex;gap:1.12cqw;z-index:5}
+.tools button{width:4.95cqw;height:4.95cqw;min-width:23px;min-height:23px;padding:1.12cqw;border-radius:50%;background:var(--cream);border:.22cqw solid var(--pine);box-shadow:0 .28cqw var(--pine);display:grid;place-items:center}
+.tools button svg{height:100%;width:100%}
+#sound[aria-pressed="false"] .wave,#sound[aria-pressed="true"] .slash{display:none}
+#home{display:none}
+main:not([data-scene="start"]) #home{display:grid}
+.panel{display:none;position:absolute}
+main[data-scene="start"] #start,main[data-scene="tap"] #tap,main[data-scene="pick"] #pick,main[data-scene="result"] #result,main[data-scene="pick"] #shades,main[data-scene="result"] #shades{display:block;animation:pop .43s cubic-bezier(.23,1.5,.36,1) both}
+#start,#pick,#result{left:4.28%;top:30.6%;width:22%}
+h1,h2,p{margin:0}
+h1,h2{font-weight:1000;font-size:4.4cqw;line-height:1.23;letter-spacing:-.18cqw;-webkit-text-stroke:.11cqw currentColor}
+strong{position:relative;font-size:4.6cqw;letter-spacing:-.18cqw;color:var(--cream);text-shadow:0 .28cqw var(--pine);white-space:nowrap}
+strong svg{position:absolute;bottom:-.79cqw;left:0;width:14.15cqw}
+.cta{display:flex;align-items:center;justify-content:center;gap:1cqw;width:15.3cqw;height:5.5cqw;border:.25cqw solid var(--pine);border-radius:10cqw;margin-top:3.4cqw;background:var(--rose);box-shadow:.08cqw .47cqw 0 var(--pine);font-size:2.05cqw;letter-spacing:.09cqw;transition:.18s}
+.cta svg{width:2cqw;height:2cqw}
+.cta:hover{background:#ffb3c2;translate:0 -.23cqw}
+.cta:active{translate:0 .32cqw;box-shadow:none}
+#auto{font-size:1.46cqw;margin:1.87cqw 0 0 .95cqw;display:flex;align-items:center;justify-content:center;gap:.47cqw;padding:.47cqw .69cqw}
+#auto svg{width:1.15cqw}
+#tap{inset:0}
+#hoof{position:absolute;left:39.35%;top:92.4%;translate:-50% -50%;width:9.6cqw;height:9.6cqw;display:grid;place-items:center;border-radius:50%;z-index:3}
+#hoof:before,#hoof:after{content:'';position:absolute;inset:10%;border:.23cqw solid #fffce6;border-radius:50%;animation:ping 1.55s ease-out infinite}
+#hoof:after{animation-delay:.73s}
+#hoof svg{width:66%;position:absolute;animation:float 1.45s ease-in-out infinite;filter:drop-shadow(0 .32cqw 0 #143d31)}
+#hint{position:absolute;left:5.5%;top:69%;transform:rotate(-5deg);text-align:center;animation:nudge 1.35s ease-in-out infinite;cursor:pointer}
+#hint span{font-size:3.46cqw;font-weight:950;letter-spacing:.01cqw;display:block}
+#hint small{font-size:1.74cqw;font-weight:800;display:block;margin-top:.67cqw}
+#hint svg{width:17.7cqw;position:absolute;left:13cqw;top:10.6cqw;transform:rotate(18deg)}
+#pick h2{font-size:3.88cqw}
+#pick strong{font-size:4.21cqw}
+#shades{width:24.6%;right:3.7%;top:21.6%}
+#shades>div{display:flex;gap:.52cqw;justify-content:center}
+.lip{width:7.85cqw;position:relative;display:flex;align-items:center;flex-direction:column;gap:.37cqw;animation:up .49s cubic-bezier(.23,1.4,.43,1) both}
+.lip svg{width:7.05cqw;transition:.28s;filter:drop-shadow(0 .33cqw 0 #13372c38)}
+.lip span{display:block;padding:.52cqw .35cqw;border-radius:3cqw;font-size:1.65cqw;letter-spacing:-.06cqw;white-space:nowrap}
+.lip[aria-pressed="true"] span{background:var(--cream)}
+.lip:hover svg,.lip[aria-pressed="true"] svg{transform:translateY(-.78cqw) rotate(6deg)}
+.lip:nth-child(2){animation-delay:.075s}
+.lip:nth-child(3){animation-delay:.15s}
+#result{top:28%;left:3.62%;width:19%}
+#result h2{font-size:3.35cqw;letter-spacing:.09cqw;white-space:nowrap}
+#result p{margin-bottom:.7cqw;font-size:1.42cqw;font-weight:800;letter-spacing:.09cqw}
+#swatch{width:17.3cqw;margin:.89cqw 0 .6cqw -.22cqw}
+#swatch path{stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:19;stroke-dasharray:880;animation:paint .77s ease-out forwards}
+#result .cta{width:15.8cqw;font-size:1.92cqw;margin-top:1.47cqw}
+#tag{position:absolute;left:4.1%;bottom:5.6%;font-size:1.68cqw;letter-spacing:.21cqw;font-weight:800}
+#demo{display:none;position:absolute;bottom:4.5%;right:4%;border-radius:3cqw;font-size:1.37cqw;color:var(--cream);background:var(--pine);padding:.74cqw 1.28cqw}
+main.demoplay #demo{display:block}
+main.demoplay:after{content:'';height:.38cqw;background:#ffa3b5;position:absolute;bottom:0;left:0;width:0;animation:progr 15s linear forwards}
+#particles{position:absolute;inset:0;pointer-events:none;z-index:6}
+#particles i{display:block;position:absolute;translate:-50% -50%;font-style:normal;color:var(--accent);font-size:2.7cqw;animation:burst .78s both}
+@keyframes pop{0%{opacity:0;scale:.86;translate:0 1.4cqw}100%{opacity:1;scale:1;translate:0 0}}
+@keyframes up{0%{opacity:0;translate:0 5cqw}100%{opacity:1;translate:0 0}}
+@keyframes ping{0%{opacity:0;scale:.64}24%{opacity:1}100%{opacity:0;scale:1.46}}
+@keyframes float{50%{transform:translateY(-.53cqw) rotate(6deg)}}
+@keyframes nudge{50%{translate:.6cqw .24cqw}}
+@keyframes paint{0%{stroke-dashoffset:880}100%{stroke-dashoffset:0}}
+@keyframes progr{to{width:100%}}
+@keyframes burst{0%{transform:translate(0,0) scale(.3);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.16) rotate(var(--rot));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+#fur,#still{z-index:0;cursor:grab;touch-action:none}
+#fur{visibility:hidden}
+#tap{pointer-events:none}
+#tap button,#hoof,.lip{pointer-events:auto;touch-action:none}
+#guide{position:absolute;left:3.98%;bottom:16.1%;font-size:1.49cqw;font-weight:800;line-height:1.55;pointer-events:none;display:none}
+#guide i{display:block;font-style:normal;transform:rotate(-4deg);transform-origin:left;color:var(--pine)}
+#guide i:before{content:'✦';color:#fffceb;margin-right:.45cqw;font-size:1.9cqw}
+main[data-scene="start"] #guide{display:block}
+main[data-drag] #fur,main[data-drag] *{cursor:grabbing}
+#aim,#dragLip,#charge{display:none;position:absolute;z-index:4;pointer-events:none;translate:-50% -50%}
+#charge{width:9cqw;height:9cqw;border-radius:50%;background:conic-gradient(#ff849a var(--force),#fff9dbb0 0);mask:radial-gradient(farthest-side,transparent 79%,black 81%);filter:drop-shadow(0 .16cqw .18cqw #16372a)}
+#dragLip{width:7cqw;translate:-48% -11%;transform-origin:45% 15%;transform:rotate(-39deg);filter:drop-shadow(.25cqw .48cqw .12cqw #152d233f)}
+#aim{height:11cqw;width:11cqw;border:.24cqw dashed #fffbe3;border-radius:50%;animation:spin 8s linear infinite;left:59%;top:37%;box-shadow:0 0 0 .05cqw #28483d6b}
+#aim:before{content:'♡';position:absolute;color:#fffbe3;font-size:3.8cqw;right:-2.1cqw;top:0}
+@keyframes spin{to{rotate:360deg}}
+main[data-drag="lip"] #aim,main[data-drag="lip"] #dragLip,main[data-drag="body"] #charge{display:block}
+main.ready #aim{border-style:solid;border-color:#f57d96;box-shadow:0 0 0 .48cqw #fffbe7}
+main.ready #aim:before{content:'♥';color:#ff749b}
+.lip.carried svg{opacity:.24}
+#shades{top:18.5%;right:3.55%}
+.lip{cursor:grab}
+#pick p,#result small{font-size:1.55cqw;font-weight:800;margin-top:1.7cqw;line-height:1.6;display:block;white-space:nowrap}
+#pick p:before{content:'↗';margin-right:.4cqw;font-size:2cqw;}
+#pick h2,#start h1{letter-spacing:-.09cqw}
+#start,#pick,#result,#tag,.word{pointer-events:none}
+#start button,#result button{pointer-events:auto}
+#tag{font-size:1.59cqw;bottom:5.5%}
+#particles{pointer-events:none}
+#swatch{cursor:crosshair;touch-action:none;pointer-events:auto}
+#stroke{fill:none}
+#hoof{cursor:grab}main[data-drag=foot] #hint svg{opacity:0}
+@media(max-width:590px){
+#guide,#auto,#tag,#pick p,#result small{font-size:1.87cqw}
+#tag{letter-spacing:.09cqw}
+.cta{font-size:2.25cqw}
+.lip span{font-size:1.82cqw}
+#hint small{font-size:2cqw}
+#shades{right:2.5%}
+}
+
+.tools #share{background:#ffb4c1}
+.tools #share:hover{background:#ffd3db}
+#ponyShare{position:fixed;inset:0;margin:auto;padding:0;width:min(380px,calc(100vw - 32px));max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:2px solid var(--pine);border-radius:26px;background:var(--cream);color:var(--pine);box-shadow:0 5px 0 var(--pine),0 15px 55px #0d302945;text-align:center}
+#ponyShare::backdrop{background:rgba(19,46,38,.48);backdrop-filter:blur(4px)}
+#ponyShare[open]{animation:mtyaLetter .25s ease-out both}
+#ponyShare [hidden]{display:none!important}
+#ponyShare .letter{position:relative;padding:24px clamp(17px,6vw,29px) 22px}
+#ponyShare .letter-close{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+#ponyShare .letter-close:hover{background:#ffe0e2}
+#ponyShare button:focus-visible,#ponyShare input:focus{outline:3px solid #287a60;outline-offset:3px}
+#ponyShare .letter-stamp{width:104px;max-height:19vh;margin:0 auto 9px;transform:rotate(-6deg)}
+#ponyShare h2{font-weight:900;font-size:clamp(20px,5.8vw,24px);line-height:1.35;letter-spacing:.02em;-webkit-text-stroke:0}
+#ponyShare p{font-size:15px;line-height:1.75;margin:10px auto 20px;text-wrap:pretty}
+#ponyShare .share-actions{display:grid;gap:13px;margin-bottom:5px}
+#ponyShare .share-actions button{display:flex;gap:9px;align-items:center;justify-content:center;width:100%;min-height:47px;padding:9px 10px;border:2px solid var(--pine);border-radius:40px;background:var(--rose);box-shadow:0 3px var(--pine);font-size:16px;transition:background-color .14s}
+#ponyShare .share-actions button:not([hidden]) + button{background:#fffef3}
+#ponyShare .share-actions button:hover{background:#ffbdc9}
+#ponyShare .share-actions button:active{box-shadow:0 1px var(--pine);translate:0 2px;scale:1}
+#ponyShare .share-actions button:disabled{opacity:.6;cursor:wait}
+#ponyShare input{display:block;width:100%;margin-top:17px;border:1px solid #708d7e;border-radius:10px;background:white;color:var(--pine);padding:10px;font-size:16px;user-select:text}
+#ponyShare .share-note:not(:empty){display:block;margin-top:15px;font-size:14px;line-height:1.55;font-weight:700}
+@keyframes mtyaLetter{from{opacity:.3;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-height:460px){#ponyShare .letter{padding-top:19px;padding-bottom:16px}#ponyShare .letter-stamp{display:none}#ponyShare h2{font-size:19px;padding-inline:19px}#ponyShare p{font-size:14px;margin:8px auto 13px;line-height:1.5}#ponyShare .share-actions{gap:10px}#ponyShare .share-actions button{min-height:43px}}
+body{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f8f4e5;--bar:clamp(50px,8dvh,74px)}
+main{width:min(100vw,calc((100dvh - var(--bar))*1.33333))}
+#moves{height:var(--bar);display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.3vw,16px);color:#133e32}
+#moves button{border:1.6px solid #143e32;border-radius:60px;font-size:clamp(14px,1.65vw,18px);min-width:clamp(59px,13.8vw,113px);height:clamp(33px,4.8dvh,43px);padding:0 .5em;line-height:1;transition:background .17s ease,box-shadow .17s ease,translate .17s ease}
+#moves button[aria-pressed=true]{background:var(--rose);box-shadow:0 2px var(--pine);translate:0 -2px}
+#moves button:hover{background:#ffbfca}
+#moves button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body:has(main.demoplay) #moves,body.studio #moves{display:none}
+body:has(main.demoplay) main,body.studio main{width:min(100vw,133.333dvh)}
+main[data-stance="2"] #start{top:13.6%;left:73.7%;transform:scale(.78);transform-origin:top left}
+main[data-stance="2"] #hint{top:77%;left:6%}
+main[data-stance="2"] #hint svg{display:none}
+main:not([data-stance="0"]) #guide{display:none}
+main:is([data-stance="1"],[data-stance="4"]) #start{top:53.5%;left:4%}
+main:is([data-stance="1"],[data-stance="4"]) #start h1{font-size:3.85cqw}
+main:is([data-stance="1"],[data-stance="4"]) #start strong{font-size:4.1cqw}
+#pick{left:4.4%;top:59%}
+#result{top:53.4%;left:4%}
+main:is([data-stance="3"],[data-stance="0"]) :is(#pick,#result){top:33%}
+main[data-stance="2"] :is(#pick,#result){top:72%;transform:scale(.57);transform-origin:top left}
+#shades{width:21.9%;right:2.7%;top:14.8%}
+.lip svg{width:5.24cqw}
+.lip span{font-size:1.45cqw;letter-spacing:-.04cqw}
+#fur{pointer-events:auto}
+#start .cta svg{display:none}
+#result #next{margin-top:.5cqw}
+#result small{margin-top:1cqw}
+@media(min-aspect-ratio:4/5){main[data-stance="2"] #auto{background:var(--cream);border-radius:4cqw;padding:.64cqw 1.05cqw}}
+#particles{overflow:hidden}
+@media(max-height:480px) and (orientation:landscape){body{--bar:43px}#moves button{height:30px;min-width:73px}}
+
+@media (max-aspect-ratio:4/5) and (max-width:760px){
+  html{overflow-x:clip}
+  body{
+    --screen:100vh;
+    --pad-top:max(14px,calc(env(safe-area-inset-top,0px) + 5px));
+    --pad-end:max(12px,calc(env(safe-area-inset-bottom,0px) + 5px));
+    --card:min(92vw,590px);
+    --frame:calc(var(--card) * .75);
+    --space:max(clamp(418px,112vw,495px),calc(var(--screen) - var(--frame) - var(--pad-top) - var(--pad-end)));
+    --top:clamp(134px,calc(var(--space) * .33),218px);
+    --below:calc(var(--space) - var(--top));
+    --bar:clamp(44px,12vw,56px);
+    --gap:clamp(12px,calc(var(--below) * .05),24px);
+    --offset:calc(var(--bar) + 2 * var(--gap));
+    --room:calc(var(--below) - var(--offset) - 36px);
+    --title:clamp(25px,7.8vw,42px);
+    --copy:clamp(16px,4.45vw,21px);
+    --call:clamp(47px,13vw,59px);
+    --heading:calc((var(--bar) - var(--top)) * .5);
+    display:grid!important;grid-template-columns:100%;grid-template-rows:var(--top) var(--frame) var(--below);
+    place-items:start center;align-content:start;gap:0!important;padding:var(--pad-top) 0 var(--pad-end)!important;
+    min-height:var(--screen);height:auto!important;overflow:visible!important;
+    background:radial-gradient(ellipse at 95% 5%,#ffddd28c,transparent 33%),linear-gradient(#fff9e9,#f9f4df);
+    -webkit-text-size-adjust:100%;
+  }
+  @supports(height:100dvh){body{--screen:100dvh}}
+  body>main#stage{
+    grid-area:2/1;width:var(--card)!important;height:var(--frame)!important;
+    max-width:none;max-height:none;aspect-ratio:4/3;position:relative;inset:auto;margin:0;padding:0;
+    overflow:visible!important;border-radius:22px;box-shadow:0 0 0 2px var(--pine),0 5px 0 var(--pine);
+    touch-action:pan-y;
+  }
+  #stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:inherit;touch-action:none}
+  #stage .word,#stage .tools{top:calc(0px - var(--top));height:var(--bar);display:flex;align-items:center}
+  #stage .word{left:1%;font-size:clamp(26px,7.7vw,38px);letter-spacing:.045em;-webkit-text-stroke:.8px var(--pine)}
+  #stage .word svg{width:.6em;right:-.62em;top:12%}
+  #stage .tools{right:0;gap:clamp(8px,2.3vw,14px)}
+  #stage .tools button{width:var(--bar);height:var(--bar);padding:calc(var(--bar) * .224);border-width:2px;box-shadow:0 2.5px var(--pine)}
+  #stage :is(#start,#pick,#tap,#result){inset:0;width:100%;height:100%;animation:none;transform:none}
+  #stage :is(#start h1,#pick h2),#stage #tap::before{
+    position:absolute;left:0;top:var(--heading);translate:0 -50%;text-align:center;
+    width:100%;font-size:var(--title);line-height:1.26;font-weight:950;letter-spacing:.015em;
+    -webkit-text-stroke:.45px currentColor;white-space:nowrap;
+  }
+  #stage :is(#start,#pick) br{display:none}
+  #stage :is(#start,#pick) strong{font-size:1em;color:var(--pine);letter-spacing:inherit;text-shadow:none}
+  #stage #start strong svg{width:100%;bottom:-.16em;left:0}
+  #stage #pick strong{background:linear-gradient(transparent 74%,var(--rose) 74% 93%,transparent 93%)}
+  body>nav#moves{
+    grid-area:3/1;position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+    margin:var(--gap) 0 0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+    width:var(--card)!important;height:var(--bar);gap:clamp(5px,1.8vw,12px);padding:0!important;
+    background:transparent;border:0;box-shadow:none;align-self:start;justify-self:center;z-index:2;
+  }
+  body>nav#moves>button{
+    width:100%;min-width:0;height:100%;padding:0;border-radius:50px;border:1.6px solid var(--pine);
+    font-size:clamp(14px,4.04vw,19px);font-weight:800;line-height:1.2;letter-spacing:0;white-space:nowrap;
+    display:grid;place-items:center;background:var(--cream);color:var(--pine);box-shadow:0 2px 0 var(--pine);
+  }
+  body>nav#moves>button[aria-pressed="true"]{background:var(--pine);color:var(--cream);box-shadow:0 2px 0 #f48b9c}
+  body:has(#stage.demoplay)>nav#moves,body.studio>nav#moves{display:none!important}
+  body>nav#moves>button:active{box-shadow:none;translate:0 2px}
+  body>nav#moves>button:focus-visible,#stage button:focus-visible{outline:3px solid #d95575;outline-offset:3px}
+  #stage #guide{
+    left:0;bottom:auto;top:calc(100% + var(--offset) + var(--room) * .205);
+    translate:0 -50%;width:100%;text-align:center;font-size:var(--copy);line-height:1.7;
+  }
+  #stage #guide i{transform:none}
+  #stage[data-scene="start"] #guide{display:block}
+  #stage #guide i::before{color:#f27389;font-size:1em;margin-right:.45em}
+  #stage :is(#go,#next){
+    position:absolute;left:50%;translate:-50% 0;margin:0;min-width:170px;width:62%;max-width:300px;
+    height:var(--call);font-size:clamp(18px,5.1vw,23px);letter-spacing:.05em;gap:.6em;
+    border-radius:100px;border:2px solid var(--pine);box-shadow:0 4px var(--pine);
+  }
+  #stage #go{top:calc(100% + var(--offset) + var(--room) * .43)}
+  #stage #go svg{display:none;width:1.16em;height:1.16em}
+  #stage #auto{
+    position:absolute;left:50%;top:calc(100% + var(--offset) + var(--room) * .85);translate:-50% -50%;
+    font-size:clamp(14px,4.1vw,19px);min-height:44px;gap:.55em;margin:0;white-space:nowrap;padding:0 10px;
+  }
+  #stage #auto svg{width:.78em}
+  #stage #tag{
+    top:calc(100% + var(--below) - 30px);left:0;bottom:auto;width:100%;text-align:center;
+    font-size:clamp(13px,3.65vw,17px);line-height:26px;letter-spacing:.09em;white-space:nowrap;color:#416552;
+  }
+  #stage:not([data-stance="2"]) #tap{display:none!important}
+  #stage #tap::before{content:"轮到你啦！"}
+  #stage #hoof{left:19%;top:66%;width:clamp(55px,17vw,95px);height:auto;aspect-ratio:1}
+  #stage #hoof::before,#stage #hoof::after{border-width:2px}
+  #stage #hint{
+    top:calc(100% + var(--offset) + var(--room) * .46);left:50%;translate:-50% -50%;margin:0;
+    transform:none;animation:none;min-width:62%;padding:15px 22px;border:2px solid var(--pine);
+    border-radius:24px;background:#ffd2d7;box-shadow:0 4px var(--pine);touch-action:manipulation;
+  }
+  #stage #hint span{font-size:var(--title);line-height:1.35}
+  #stage #hint small{font-size:var(--copy);margin-top:4px}
+  #stage #hint svg{display:none}
+  #stage #pick p{
+    position:absolute;top:calc(100% + var(--offset) + var(--room) * .112);left:0;translate:0 -50%;
+    width:100%;font-size:var(--copy);text-align:center;margin:0;
+  }
+  #stage #pick p::before{font-size:1.05em;margin-right:.36em;color:#bd455e}
+  #stage #shades{
+    left:0;right:auto;width:100%;top:calc(100% + var(--offset) + var(--room) * .305);
+    translate:0 -50%;animation:none;
+  }
+  #stage[data-scene="pick"] #shades{top:calc(100% + var(--offset) + var(--room) * .60)}
+  #stage #shades>div{gap:0;justify-content:space-around;align-items:end}
+  #stage #shades .lip{width:32%;gap:6px;min-height:48px}
+  #stage #shades .lip svg{height:min(27vw,calc(var(--room) * .43));width:100%;filter:drop-shadow(0 3px 1px #13372c35)}
+  #stage[data-scene="pick"] #shades .lip svg{height:min(32vw,calc(var(--room) * .52))}
+  #stage #shades .lip span{font-size:clamp(13px,3.85vw,18px);padding:4px 8px;border-radius:40px;letter-spacing:0}
+  #stage #shades .lip[aria-pressed="true"] span{background:var(--pine);color:var(--cream)}
+  #stage #result :where(p,h2,small,#swatch){position:absolute;left:3%;margin:0;translate:0 -50%}
+  #stage #result p{top:calc(var(--heading) - 17px);font-size:clamp(13px,3.8vw,17px);letter-spacing:.06em}
+  #stage #result h2{top:calc(var(--heading) + 11px);font-size:calc(var(--title) * .86);letter-spacing:.01em}
+   #stage #result #swatch{left:51%;top:calc(var(--heading) - 9px);width:47%;height:clamp(48px,15vw,78px)}
+  #stage #result small{left:49%;width:51%;text-align:center;top:calc(var(--heading) + var(--bar) * .67);font-size:clamp(12px,3.48vw,16px)}
+  #stage #next{top:calc(100% + var(--offset) + var(--room) * .70)}
+  #stage #aim{width:54px;height:54px;border-width:2px}
+  #stage #dragLip{width:clamp(42px,13vw,66px)}
+  #stage #charge{width:54px;height:54px}
+  #stage #particles{overflow:hidden;border-radius:inherit}
+  #stage #particles i{font-size:21px}
+  #stage #demo{font-size:15px;right:auto;left:50%;translate:-50% 0;bottom:auto;top:calc(100% + var(--gap));height:var(--bar);padding:6px 22px;border-radius:40px}
+  #stage.demoplay::after{height:4px;bottom:0}
+  #stage[data-drag="lip"]{z-index:3}
+}
+</style></head>
+<body>
+<main id="stage" data-mode="touch" data-scene="start">
+<img id="still" fetchpriority="high" class="photo" draggable="false" alt="浅抹茶色蓬松鬃毛、绿白条纹和粉色小蹄子的 MTYA 小马" src="pony-320719d26fc0.png">
+<img class="photo" draggable="false" alt="" aria-hidden="true" style="visibility:hidden" id="pose1" src="pony-78bfe5c2b50e.png"><img class="photo" draggable="false" alt="" aria-hidden="true" style="visibility:hidden" id="pose2" src="pony-abe3814d2093.png"><img class="photo" draggable="false" alt="" aria-hidden="true" style="visibility:hidden" id="pose3" src="pony-7394d680dc98.png"><img class="photo" draggable="false" alt="" aria-hidden="true" style="visibility:hidden" id="pose4" src="pony-89b293e1ce55.png"><canvas id="fur" class="photo" width="1728" height="1296" aria-label="轻点头部、前蹄或尾巴，看看小马的回应"></canvas>
+<div id="guide"><i>揉揉鬃毛，拉拉尾巴</i><i>按住肚子，松手看我跳</i></div><div id="charge"></div><div id="aim"></div><div id="dragLip"></div><div class="word">MTYA<svg viewBox="0 0 80 80"><g fill="#ffa3b3" stroke="#153c30" stroke-width="5"><path d="M40 21C23-5 3 19 20 36C-9 34 1 68 29 56C29 86 60 76 53 55C82 68 85 30 60 34C79 9 44 0 40 21Z"/><circle cx="40" cy="40" r="10" fill="#fff3aa"/></g></svg></div>
+<div class="tools"><button id="share" type="button" aria-label="分享给朋友" title="分享给朋友" aria-haspopup="dialog" aria-controls="ponyShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h12v12M21 5 10 16M17 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5"/></svg></button>
+<button id="home" aria-label="回到开场"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="sound" aria-label="提示音" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path class="wave" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class="slash" d="M16 9L22 15M16 15L22 9"/></svg></button></div>
+<section id="start" class="panel"><h1>下课了，<br><strong>去试色？<svg viewBox="0 0 240 17"><path d="M5 12 Q110 -2 232 9" stroke="#ff9ead" stroke-width="9" stroke-linecap="round" fill="none"/></svg></strong></h1>
+<button class="cta" id="go">好呀<svg viewBox="0 0 40 40"><path d="M4 20H34M20 6L34 20L20 34" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+<button id="auto"><svg viewBox="0 0 16 18"><path fill="currentColor" d="M1 1L15 9L1 17Z"/></svg>15 秒自动演示</button></section>
+<section id="tap" class="panel"><button id="hint"><span>击个掌！</span><small>拉起小马蹄</small><svg viewBox="0 0 280 115" fill="none" stroke="#153b2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3Q45 120 206 83Q248 76 268 51L237 49M268 51L253 86"/></svg></button>
+<button id="hoof" aria-label="和小马击掌"><svg viewBox="0 0 100 100"><path d="M51 3Q61 38 96 49Q59 61 50 97Q40 60 4 49Q38 39 51 3Z" fill="#fff9c8" stroke="#193d31" stroke-width="3.8"/><g fill="#193d31"><ellipse cx="42" cy="48" rx="2" ry="4"/><ellipse cx="58" cy="48" rx="2" ry="4"/></g><path d="M46 55Q50 61 54 55" stroke="#193d31" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button></section>
+<section id="pick" class="panel"><h2>今天想试<br><strong>哪一支？</strong></h2><p>拖支口红碰鼻尖</p></section>
+<section id="shades" class="panel" aria-label="选一个颜色"><div id="tubes"></div></section>
+<section id="result" class="panel" aria-live="polite"><p>今天就选</p><h2 id="name"></h2><svg id="swatch" viewBox="0 0 245 106"><path id="stroke" d="M26 59L180 17L14 79L211 26L31 91L225 40L91 89L211 59L152 87" fill="none"/></svg><button class="cta" id="next">再试一支 ↻</button><small>用手指画个试色印记</small></section>
+<div id="tag">每天约啊 · “马”上出色</div><button id="demo">退出演示</button><div id="particles" aria-hidden="true"></div>
+</main><nav id="moves" aria-label="和小马玩动作"><button id="act0" type="button">侧身</button><button id="act1" type="button">歪头</button><button id="act2" type="button">抬蹄</button><button id="act3" type="button">跳跳</button><button id="act4" type="button">吹风</button></nav>
+<script>
+const portableSource=location.protocol==="file:"?'<!doctype html>\n'+document.documentElement.outerHTML:'';
+const $=id=>document.getElementById(id),stage=$("stage"),colors=[["蜜桃乌龙","#f17c5d","#ffa587"],["草莓牛奶","#e86289","#ff99b1"],["樱桃汽水","#bf304c","#f36774"]];
+let sound=true,ctx=null,active=-1,jobs=[];
+function note(pitches,volume=.06,step=.085){
+ if(!sound)return;
+ try{ctx??=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();
+ pitches.forEach((f,i)=>{let o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime+i*step;
+ o.frequency.value=f;o.type="sine";v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(volume,t+.009);v.gain.exponentialRampToValueAtTime(.0001,t+.39);
+ o.connect(v).connect(ctx.destination);o.start(t);o.stop(t+.41)})}catch(e){}
+}
+function confetti(x,y,col){
+ for(let i=0;i<11;i++){
+ const s=document.createElement("i"),k=i*2.4,r=6+rand()*7;
+ s.textContent=i%3?"✦":"♥";s.style.cssText="left:"+x+"%;top:"+y+"%;--dx:"+r*Math.cos(k)+"cqw;--dy:"+(r*Math.sin(k)-3)+"cqw;--rot:"+((rand()-.5)*104)+"deg;color:"+[col,"#fffad1","#ffadbc"][i%3];
+ $("particles").append(s);if(!studio)setTimeout(()=>s.remove(),900)
+ }}
+function stop(){leaveTour();jobs.forEach(clearTimeout);jobs=[];stage.classList.remove("demoplay")}
+function start(){view(0);active=-1;stage.dataset.scene="start";document.querySelectorAll(".lip").forEach(e=>e.setAttribute("aria-pressed","false"))}
+function tap(){view(2);react(1);stage.dataset.scene="tap";note([523.25,659.25,783.99]);}
+function pick(){view(1);react(3);stage.dataset.scene="pick";confetti(18.5,66,"#f78098");note([392,659.25,784,1046.5],.064,.068)}
+function choose(i){$("stroke").setAttribute("d",defaultStroke);if(i===2){view(0);jump(1.12)}else{view(i===0?4:1);react(i===0?2:3)}
+ active=i;stage.dataset.scene="result";$("name").textContent=colors[i][0];
+ stage.style.setProperty("--accent",colors[i][1]);let path=$("stroke");
+ path.style.strokeDasharray="";path.style.animation="none";path.getBoundingClientRect();path.style.animation="";
+ document.querySelectorAll(".lip").forEach((e,j)=>e.setAttribute("aria-pressed",String(j===i)));
+ note([[523.25,659.25,880],[587.33,783.99,987.77],[659.25,830.61,1046.5]][i]);
+ confetti(78.9+i*7.36,22,colors[i][1])
+}
+function bind(id,fn){$(id).onclick=()=>{stop();fn()}}
+colors.forEach(([name,c,h],i)=>{
+ const b=document.createElement("button");b.className="lip";b.id="color"+i;b.setAttribute("aria-label",name);b.setAttribute("aria-pressed","false");
+ b.innerHTML='<svg viewBox="0 0 115 240"><g transform="rotate(8 60 140)" stroke="#133e32" stroke-width="4.2" stroke-linejoin="round"><path d="M33 108V44Q34 14 46 14Q82 24 82 48V108Z" fill="'+c+'"/><path d="M34 35Q37 6 52 16Q72 26 81 43Q63 54 34 35" fill="'+h+'"/><path d="M42 47V79" stroke="#fff5e4" stroke-width="5.7" stroke-linecap="round" opacity=".64"/><rect x="23" y="88" width="69" height="54" rx="7" fill="#ffdd84"/><path d="M38 94V127" stroke="#fffadc" stroke-width="8"/><path d="M13 121H102V211Q102 225 88 225H27Q13 225 13 211Z" fill="#fffbea"/><path d="M14 132H101" fill="none"/><path d="M14 204H101V211Q101 225 88 225H27Q14 225 14 211Z" fill="'+c+'"/><path d="M57 141Q59 155 70 155Q59 159 57 169Q55 159 44 155Q55 155 57 141Z" stroke="none" fill="'+c+'"/></g><text x="34" y="194" transform="rotate(8 63 150)" text-anchor="start" fill="#173c2e" font-size="18" font-family="Arial,sans-serif" font-weight="900">MTYA</text></svg><span>'+name+'</span>';
+ $("tubes").appendChild(b);bind(b.id,()=>choose(i))
+});
+bind("go",tap);bind("hint",pick);bind("hoof",pick);bind("next",()=>choose((active+1)%3));bind("home",()=>{start();react(0)});bind("demo",()=>{start();react(2)});
+$("sound").onclick=()=>{react(2);sound=!sound;$("sound").setAttribute("aria-pressed",String(sound));if(sound)note([660,880])};
+$("auto").onclick=()=>launchTour();// Units: seconds and rest-space millimetres on the 1448-wide stage.
+const kinds=["nuzzle","paw","swish","wink","skip","jump"];
+const channels=["pose","trunk","skull","spring","extra","face","response"];
+const clamp01=x=>Math.max(0,Math.min(1,x));
+function curve(x){let u=clamp01(x);return u*u*(3-2*u)}
+// Monotone Hermite segments. A joint only stops on reversal, not at every key.
+function track(keys,t){
+ let i=1;
+ if(t<=0||t>=keys.at(-1)[0])return keys[0].slice(1);
+ while(t>keys[i][0])++i;
+ const a=keys[i-1],b=keys[i],d=b[0]-a[0],u=(t-a[0])/d,w=u*(1-u);
+ const out=[];
+ for(let k=1;k<a.length;k++){
+  const slope=(p,q)=>(q[k]-p[k])/(q[0]-p[0]);
+  const tangent=(v,z)=>v*z>0?2*v*z/(v+z):0;
+  const vel=slope(a,b),m=i>1?tangent(vel,slope(keys[i-2],a)):0,n=i+1<keys.length?tangent(vel,slope(b,keys[i+1])):0;
+  out.push(a[k]+(b[k]-a[k])*curve(u)+d*w*((1-u)*m-u*n))
+ }
+ return out
+}
+// Shoulders and hips lead. The independent skull and neck catch up, then the curls.
+const bodies=[
+ [[0,0,0,0,0],[.14,-14,6,-7,2],[.36,26,21,11,5],[.54,34,31,13,4],[.69,26,22,11,3],[.8,31,26,15,6],[1.06,-7,-6,-3,0],[1.31,2,3,1,2],[1.62,0,0,0,0]],
+ [[0,0,0,0,0],[.13,10,18,5,5],[.32,-24,-8,-18,13],[.46,-31,-6,-19,16],[.67,4,17,-1,5],[.84,-14,0,-11,8],[1.04,7,15,5,4],[1.22,-3,-3,-1,0],[1.62,0,0,0,0]],
+ [[0,0,0,0,0],[.17,5,6,18,13],[.4,-13,16,-42,-13],[.69,4,9,28,7],[.9,-3,6,-14,-7],[1.17,2,2,5,3],[1.56,0,0,0,0]],
+ [[0,0,0,0,0],[.17,11,13,7,4],[.38,-26,1,-17,9],[.56,-28,6,-16,4],[.84,21,18,9,3],[1.14,7,4,3,0],[1.37,-3,0,-1,0],[1.73,0,0,0,0]],
+ [[0,0,0,0,0],[.17,-18,25,-13,13],[.32,10,-9,-6,1],[.51,24,-8,14,4],[.7,26,22,12,4],[.89,-7,-5,1,-3],[1.07,-12,7,-8,3],[1.38,1,-1,2,0],[1.66,0,0,0,0]],
+ [[0,0,0,0,0],[.1,7,5,0,13],[.22,14,33,9,44],[.36,0,-3,-4,2],[.5,-4,7,5,-3],[.66,0,5,1,-4],[.76,4,38,6,14],[.81,5,31,8,32],[1.02,-2,-4,0,-3],[1.21,0,7,1,4],[1.59,0,0,0,0]]
+];
+// Peek forward, two unequal paw strokes, glance back, coy wink, prance, pounce.
+const heads=[
+ [[0,0,0,0,0],[.12,-16,-5,-6,-.10],[.36,14,27,7,.06],[.55,26,40,12,.14],[.7,24,22,6,.13],[.82,30,32,10,.15],[1.09,-7,-7,-6,-.07],[1.33,3,4,2,.02],[1.65,0,0,0,0]],
+ [[0,0,0,0,0],[.18,8,17,6,.03],[.4,-9,-5,-7,-.12],[.53,-6,-3,-4,-.09],[.71,5,14,7,.03],[.88,-6,-4,-4,-.04],[1.09,2,10,4,.01],[1.31,-3,-2,-1,0],[1.63,0,0,0,0]],
+ [[0,0,0,0,0],[.14,7,9,1,.02],[.39,-20,11,-9,-.23],[.57,-22,6,-11,-.24],[.79,7,8,5,.06],[1.02,-4,0,-3,-.04],[1.39,0,0,0,0]],
+ [[0,0,0,0,0],[.16,12,19,7,.07],[.37,-26,5,-8,-.19],[.59,-24,11,-9,-.22],[.88,27,16,9,.12],[1.18,14,5,2,.07],[1.4,-6,-3,-2,-.01],[1.73,0,0,0,0]],
+ [[0,0,0,0,0],[.2,-9,19,8,-.08],[.39,6,1,-8,.06],[.55,13,3,-5,.09],[.74,16,20,9,.1],[.94,-10,-6,-5,-.07],[1.13,-4,6,3,-.03],[1.42,2,-1,-1,.01],[1.69,0,0,0,0]],
+ [[0,0,0,0,0],[.115,-6,-4,-3,0],[.26,13,18,8,.02],[.41,-2,10,-6,-.08],[.55,-9,21,-5,-.10],[.716,6,2,4,.02],[.825,12,23,9,.07],[1.09,-8,-7,-6,-.07],[1.28,2,5,2,.02],[1.64,0,0,0,0]]
+];
+// Hoof lift, heel fold, tail, gaze, grin. An eyelid closes on its own clock.
+const beats=[
+ [[0,0,0,0,0,0],[.13,0,0,.02,.67,0],[.36,0,0,-.09,.88,.43],[.6,0,0,-.2,.64,1],[.93,0,0,.08,.5,.95],[1.19,0,0,-.09,.66,.52],[1.63,0,0,0,0,0]],
+ [[0,0,0,0,0,0],[.136,0,0,.09,-.5,0],[.295,.86,.35,-.02,-.3,.3],[.423,1.11,-.08,-.17,.53,.79],[.53,.88,-.18,-.2,.59,.94],[.648,0,0,-.01,.5,.85],[.72,0,0,.1,.29,.8],[.85,.67,.39,-.08,.22,.93],[.937,.42,.34,-.106,.21,.82],[1.016,0,0,0,.21,.66],[1.25,0,0,.045,.45,.39],[1.59,0,0,0,0,0]],
+ [[0,0,0,0,0,0],[.1,0,0,.08,-1,.1],[.26,0,0,-.1,-1,.45],[.49,0,0,-.47,-1,.8],[.77,0,0,.24,-.6,1],[.99,0,0,-.29,.55,.69],[1.29,0,0,.065,.33,.42],[1.72,0,0,0,0,0]],
+ [[0,0,0,0,0,0],[.14,0,0,-.03,.7,0],[.37,0,0,.16,-.77,.76],[.56,0,0,-.13,-.73,1],[.88,0,0,-.24,.94,1],[1.16,0,0,.047,.86,.79],[1.68,0,0,0,0,0]],
+ [[0,0,0,0,0,0],[.148,0,0,.124,-.64,.06],[.352,.59,.5,-.02,.42,.42],[.492,.79,.28,-.28,.82,.95],[.641,0,0,-.19,.82,1],[.816,0,0,.117,.8,.97],[1.019,0,0,-.13,.23,.8],[1.34,0,0,.035,.4,.42],[1.65,0,0,0,0,0]],
+ [[0,0,0,0,0,0],[.19,0,0,.18,.4,.05],[.297,0,0,.104,.22,.34],[.436,.51,.38,-.29,.62,.91],[.55,.67,.49,-.44,.72,1],[.712,0,0,-.18,.73,1],[.902,0,0,.143,.72,.8],[1.18,0,0,-.115,.6,.63],[1.63,0,0,0,0,0]]
+];
+function blink(t,at,d=.19){let u=(t-at)/d;return curve(u/.34)*(1-curve((u-.48)/.52))}
+function gesture(kind,t){
+ const b=track(bodies[kind],t),h=track(heads[kind],t),d=track(beats[kind],t);
+ const oldH=track(heads[kind],t-.113),oldB=track(bodies[kind],t-.089),oldD=track(beats[kind],t-.127);
+ let air=0,sway=0,tuck=0,reach=0;
+ if(kind===5||kind===4){
+   const leap=kind===5;
+   const u=clamp01((t-(leap?.325:.294))/(leap?.389:.351));
+   const high=4*u*(1-u);
+   air=(leap?56:29)*high;
+   sway=(leap?-19:14)*high;
+   tuck=high*(leap?1:.52);reach=high*(u-.5);
+ }
+ const follow=(oldH[2]-h[2])*.0074+(oldB[1]-b[1])*.0016;
+ const ear=blink(t,.025,.24)-.44*blink(t,.237,.196)+.48*blink(t,.935,.264);
+ const close=[blink(t,.398,.38),blink(t,.574),blink(t,.62,.265),blink(t,.33,.458),blink(t,.618,.217),blink(t,.122,.234)+blink(t,.704,.3)][kind];
+ return [ear,d[0],d[2],oldD[2],...b,h[0],h[1],h[2]*Math.PI/180,h[3],air,sway,tuck,reach,follow,d[1],oldB[3]-b[3],(oldH[1]-h[1])*.43,close,kind===3?0:close,d[3],d[4]]
+}
+function resting(t,loop=false){
+ const phase=t*(Math.PI*2/5),s=Math.sin;
+ const flutter=loop?blink(t,1.06,.225)+blink(t,4.22,.17):blink(t%9.2,1.06,.225)+blink(t%9.2,4.22,.19)+blink(t%9.2,4.54,.16)+blink(t%9.2,7.83,.27);
+ const flick=blink(t%5,2.6,.31)-.4*blink(t%5,2.9,.22);
+ const look=.43*(curve((t%5-1.2)/.19)-curve((t%5-2.5)/.34))-.42*(curve((t%5-3.49)/.16)-curve((t%5-4.12)/.33));
+ return [flick,0,0,0, 3*s(phase),2.8*s(phase*2),1.6*s(phase-.4),1.6*s(phase*2-.66), 2.8*s(phase-.58),3.1*s(phase*2-.49),.013*s(phase+.2),.033*look, 0,0,0,0,0,0,0,0, flutter,flutter,look,0]
+}
+function animateAt(t,events,loop=false){
+ const idle=resting(t,loop),out=idle.slice();
+ for(const e of events){
+   const dt=t-e.time;
+   if(dt<0||dt>=1.76)continue;
+   const u=curve(dt/.173),pose=gesture(e.kind,dt);
+   for(let i=0;i<out.length;i++){
+     const base=i<20?idle[i]:idle[i]*(1-u*(1-curve((dt-1.24)/.5)));
+     out[i]=base+(out[i]-idle[i])*(1-u)+pose[i]*(e.power??1);
+   }
+ }
+ for(const i of [20,21,23])out[i]=clamp01(out[i]);
+ return out
+}
+
+const screen3d=$("fur"),still=$("still"),guide=$("guide");
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const studio=location.protocol==="file:"&&location.hash==="#studio";
+let counter=0,sequence=0,impact=-1e4,state3d="init",events=[],lastFrame,runFrame,time0=performance.now(),demoTime=0,drawNow;
+const now=()=>studio?demoTime:performance.now();
+if(studio){time0=0;document.body.classList.add("studio")}
+let s=811;
+const rand=()=>studio?(s=Math.imul(s,1664525)+1013904223>>>0)/4294967296:Math.random();
+const seedControls=()=>({yaw:0,nod:0,look:0,wave:0,tip:0,bend:0,paw:0,side:0,rub:0,smile:0,seek:0,sniff:0,squat:0,lateral:0,tilt:0,twist:0});
+const m=seedControls(),vel=seedControls(),goal=seedControls();
+const cursor={x:.54,y:.32,seen:-1e4};
+let hold=null,lock=-1e4,effort=0,trackPose=[],moon=0,pass=0,brush=null,shadeLock=false;
+const css=(el,x,y)=>{el.style.left=(x*100)+"%";el.style.top=(y*100)+"%"};
+function springStep(k,h,w,d=.68){
+ const a=(goal[k]-m[k])*w*w-2*d*w*vel[k];vel[k]+=a*h;m[k]+=vel[k]*h
+}
+function advance(t,dt){
+ // Damped elastic constraints. The tuft follows the root of the tail.
+ Object.assign(goal,seedControls());
+ if(!hold&&t-cursor.seen<1800&&t-impact>520&&!stage.classList.contains("demoplay")){
+  const a=Math.tanh((cursor.x-.56)*4.2),b=Math.tanh((cursor.y-.36)*3.3);
+  goal.look=a;goal.yaw=a*.44;goal.nod=b*.45;goal.tilt=b*.32;
+ }
+ if(hold){
+   const g=hold,age=(t-g.start)*.001;
+   const x=Math.tanh((g.x-g.u)*6.2),y=Math.tanh((g.y-g.v)*5.9);
+   const tap=curve(age/.14);
+   goal.look=Math.tanh((g.x-.52)*6);
+   if(g.zone==="mane"||g.zone==="face"){
+     const pat=g.zone==="mane";
+     goal.yaw=x;goal.nod=y+.21*tap;
+     goal.tilt=.87*x+.4*y+.08*tap;
+     goal.lateral=.44*x;
+     goal.twist=.24*x;
+     goal.bend=tap*.07+clamp(g.vx*.21,-1,1);
+     goal.smile=tap;
+     goal.rub=pat?clamp01(.45*curve(age/.4)+g.distance*2.9):.12*tap;
+     goal.sniff=pat?0:.94*tap;
+   }else if(g.zone==="tail"){
+     goal.wave=clamp(.79*y-.19*x-.14*tap,-.92,.59);
+     goal.twist=clamp(.73*x+.46*y,-1,1);
+     goal.yaw=-.39;goal.tilt=-.35*y;
+     goal.look=1;goal.smile=.58;
+   }else if(g.zone==="foot"){
+     goal.paw=clamp01(.22*tap-y*1.09);
+     goal.side=x;goal.twist=-.55*goal.paw;
+     goal.yaw=-.35*goal.paw;goal.nod=.48*goal.paw;
+     goal.tilt=.53*goal.paw;goal.smile=.84*goal.paw;
+   }else if(g.zone==="body"){
+     goal.squat=clamp01(curve(age/.82)*.81+.52*y);
+     goal.lateral=x;goal.twist=.72*x;
+     goal.nod=.56*goal.squat;goal.smile=goal.squat;goal.tilt=x*.35;
+   }else if(g.zone==="lip"){
+     const [nx,ny]=nose(),dx=g.x-nx,dy=g.y-ny;
+     goal.yaw=Math.tanh(dx*7);goal.nod=Math.tanh(dy*5);
+     goal.tilt=.43*goal.nod;goal.look=goal.yaw;
+     goal.seek=curve(1.-Math.hypot(dx,dy)/.205);
+     goal.sniff=goal.seek;goal.smile=goal.seek;
+     goal.wave=-goal.seek*.21;
+   }
+ }
+ if(t<lock){goal.sniff=.88;goal.smile=1;goal.rub=.92;goal.seek=.86}
+ const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps;
+ for(let i=0;i<steps;i++){
+    goal.tip=m.wave;
+    for(const k in goal){
+      const freq=({yaw:17,nod:17,look:32,wave:19,tip:14,bend:15,paw:19,rub:20,smile:15,seek:17,squat:20,twist:13,tilt:16})[k]||16;
+      springStep(k,h,freq,k==="tip"?.37:k==="wave"?.46:k==="bend"?.44:k==="look"?.82:.71)
+    }
+ }
+ if(hold){
+    hold.vx*=Math.exp(-6*dt);
+    if(hold.zone==="body")$("charge").style.setProperty("--force",clamp01(m.squat)*100+"%");
+    if(hold.zone==="lip")stage.classList.toggle("ready",m.seek>.38);
+ }
+}
+function poseAt(ms){
+ const t=(ms-time0)*.001;
+ events=events.filter(e=>t-e.time<1.76);
+ const a=animateAt(t,events);
+ const y=m.yaw,n=m.nod,r=m.rub;
+ a[0]+=r*.68+.38*m.bend;
+ a[1]=clamp(a[1]+m.paw,0,1.01);
+ a[2]=clamp(a[2]+m.wave*.64,-.56,.4);
+ a[3]=clamp(a[3]+m.tip*.67,-.53,.40);
+ a[4]+=m.lateral*32+10*y-11*m.paw;
+ a[5]+=m.squat*50+6*n+6*r-10*m.paw;
+ a[6]+=m.twist*31+m.lateral*14;
+ a[7]+=m.squat*43+18*m.wave+9*m.paw;
+ a[8]=clamp(a[8]+49*y+21*m.seek,-85,86);
+ a[9]=clamp(a[9]+(n<0?31:57)*n+8*r-4*m.seek,-26,77);
+ a[10]=clamp(a[10]+.178*m.tilt+.048*n,-.26,.28);
+ a[11]=clamp(a[11]+.179*y,-.248,.248);
+ // Extra clearance for the airy mane during a jump.
+ a[12]*=.87;
+ a[16]=clamp(a[16]+.073*m.bend-.013*vel.tilt,-.126,.126);
+ a[17]+=m.paw*.6;
+ a[19]=clamp(a[19]-1.1*vel.nod,-15,15);
+ a[20]=clamp01(a[20]+r);a[21]=clamp01(a[21]+r);
+ a[22]=clamp(a[22]+m.look,-1,1);
+ a[23]=clamp01(a[23]+m.smile);
+ const pos=hold&&hold.zone==="mane"?[hold.x*1448,hold.y*1086]:[491,251];
+ a.push(m.sniff,pos[0],m.side*37,pos[1]);
+ trackPose=a;return a
+}
+function react(kind,power=1){
+ const time=now();impact=time;
+ events.push({time:(time-time0)/1000,kind,power});if(events.length>9)events.shift();
+ stage.dataset.gesture=kinds[kind];stage.dataset.clicks=String(++sequence);
+}
+function where(x,y){
+ const [nx,ny]=nose();
+ if(Math.hypot((x-nx)/.117,(y-ny)/.13)<1)return "face";
+ if(current===2&&x<.359&&y>.522&&y<.737)return "foot";
+ if(x>[.655,.628,.644,.716,.682][current]&&y>[.459,.426,.339,.266,.384][current]&&y<.875)return "tail";
+ if(y>.72&&x>.26&&x<.738)return "foot";
+ if(y>.535&&x>.316&&x<.712)return "body";
+ if(!current&&x>.487&&x<.677&&y>.255&&y<.474)return "face";
+ return "mane"
+}
+function onStage(e){
+ const b=stage.getBoundingClientRect();return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]
+}
+function startHand(id,x,y,zone,shade=-1){
+ const ms=now();
+ if(flight&&id!==-4){view(flight.origin)}
+ hold={id,x,y,u:x,v:y,start:ms,t:ms,distance:0,vx:0,zone,shade};
+ stage.dataset.drag=zone;cursor.seen=-1e4;
+ if(zone==="lip"){
+    const src=$("color"+shade);brush=src.querySelector("svg").cloneNode(true);$("dragLip").replaceChildren(brush);
+    css($("dragLip"),x,y);src.classList.add("carried");
+ }
+}
+function moveHand(x,y,ms){
+ if(!hold)return;
+ const g=hold,dt=Math.max(.012,(ms-g.t)*.001);
+ g.vx=clamp((x-g.x)/dt,-5,5);
+ g.distance+=Math.hypot(x-g.x,y-g.y);
+ g.x=x;g.y=y;g.t=ms;
+ if(g.zone==="lip")css($("dragLip"),x,y)
+}
+function releaseHand(cancel=false){
+ const g=hold;if(!g)return;
+ const z=g.zone,time=now(),d=time-g.start,short=d<286&&g.distance<.026;
+ hold=null;delete stage.dataset.drag;stage.classList.remove("ready");
+ if(z==="lip")$("color"+g.shade).classList.remove("carried");
+ if(cancel)return;
+ if(z==="lip"){
+    const [nx,ny]=nose(),hit=Math.hypot(g.x-nx,g.y-ny)<.113;
+    if(g.distance<.026||hit){
+       if(hit){lock=time+320;confetti(100*nx,100*ny,colors[g.shade][1]);stage.dataset.matches=String(++pass)}
+       choose(g.shade)
+    }else{
+       react(2);note([493,392],.037);$("aim").animate([{opacity:.95},{opacity:0}],{duration:710})
+    }
+    return
+ }
+ if(z==="foot"&&stage.dataset.scene==="tap"){pick();return}
+ if(!tour&&stage.dataset.scene!=="tap"&&short){
+   if(z==="face")view(1);if(z==="foot")view(2);if(z==="tail")view(4)
+ }
+ if(z==="body"){
+    const load=clamp01(Math.max(m.squat,.82*curve(d/850)));
+    if(stage.dataset.scene==="tap")react(5,.73);else jump(short?.84:.76+.54*load);note([392,587,784],.044,.084)
+ }else if(z==="foot"){react(short?1:4);note([392,523,659])}
+ else if(z==="tail"){
+    if(short)react(2);else{vel.tip+=clamp(-m.tip*6,-4,4);react(2,.48)}
+    note([587,740,880],.032,.064)
+ }else{
+   react(short?(z==="face"?3:0):3,short?1:.57);note([659,784],.038,.06)
+ }
+ if(g.distance>=.05||!short)confetti(g.x*100,g.y*100,"#f88499")
+}
+stage.addEventListener("pointerdown",e=>{
+ if(hold||e.button!==0)return;
+ const btn=e.target.closest("button"),lip=e.target.closest(".lip");
+ if(btn&&btn.id!=="hoof"&&!lip)return;
+ e.preventDefault();stop();
+ const [x,y]=onStage(e);
+ const z=lip?"lip":btn?"foot":where(x,y);
+ startHand(e.pointerId,x,y,z,lip?Number(lip.id.slice(-1)):-1);
+ stage.setPointerCapture(e.pointerId)
+});
+stage.addEventListener("pointermove",e=>{
+ const [x,y]=onStage(e);
+ if(!hold){if(e.pointerType==="mouse")Object.assign(cursor,{x,y,seen:now()});return}
+ if(e.pointerId===hold.id)moveHand(x,y,now())
+});
+stage.addEventListener("pointerup",e=>{
+ if(!hold||e.pointerId!==hold.id)return;
+ const [x,y]=onStage(e);moveHand(x,y,now());releaseHand()
+});
+for(const type of ["pointercancel","lostpointercapture"])stage.addEventListener(type,e=>{if(hold&&e.pointerId===hold.id)releaseHand(true)});
+stage.addEventListener("pointerleave",()=>cursor.seen=-1e4);
+window.addEventListener("blur",()=>releaseHand(true));
+stage.addEventListener("click",e=>{
+ if(e.detail&&e.target.closest(".lip,#hoof")){e.stopImmediatePropagation();e.preventDefault()}
+},true);
+
+
+const models=[still,...[1,2,3,4].map(i=>$("pose"+i))];
+const noseSpots=[[.586,.376],[.436,.382],[.269,.414],[.593,.376],[.64,.289]];
+const moves=Array.from($("moves").children);
+let current=0,flight=null;
+const nose=()=>noseSpots[current];
+function setPose(n){
+ current=n;stage.dataset.stance=String(n);
+ moves.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));
+ if(state3d==="lite")models.forEach((el,i)=>el.style.visibility=i===n?"visible":"hidden");
+}
+function view(n){flight=null;setPose(n)}
+function jump(power=1){
+ const origin=current===3?0:current;
+ flight={start:now(),origin,power};
+ react(5,power)
+}
+function flightStep(ms){
+ if(!flight)return;
+ const age=ms-flight.start;
+ if(age>=735){const n=flight.origin;flight=null;setPose(n)}
+ else if(age>=300&&current!==3)setPose(3)
+}
+function performAction(i){
+ stop();releaseHand(true);
+ if(stage.dataset.scene==="tap")stage.dataset.scene="start";
+ if(i===3)jump(1.19);
+ else{
+   view(i);react([2,3,1,5,2][i],i===4?1.12:1)
+ }
+ note([[523,659],[659,880],[392,523,784],[392,587,784,1047],[784,660,880]][i],.038)
+}
+moves.forEach((b,i)=>b.onclick=()=>performAction(i));
+setPose(0);
+
+const defaultStroke=$("stroke").getAttribute("d");
+let pen=null;
+const paper=$("swatch");
+paper.setAttribute("aria-label","用手指画试色印记");
+paper.addEventListener("pointerdown",e=>{
+ if(hold||pen)return;
+ stop();e.stopPropagation();e.preventDefault();
+ paper.setPointerCapture(e.pointerId);
+ pen={key:e.pointerId,path:""};trace(e)
+});
+function trace(e){
+ const b=paper.getBoundingClientRect(),x=clamp((e.clientX-b.left)/b.width*245,9,236),y=clamp((e.clientY-b.top)/b.height*106,9,97);
+ pen.path+=(pen.path?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+ const path=$("stroke");path.style.animation="none";path.style.strokeDasharray="none";path.setAttribute("d",pen.path+"l0.1 0.1");
+ Object.assign(cursor,{x:.03+x*.00074,y:.39+y*.001,seen:now()})
+}
+paper.addEventListener("pointermove",e=>{if(pen&&e.pointerId===pen.key){trace(e);e.stopPropagation()}});
+paper.addEventListener("lostpointercapture",()=>{if(pen){pen=null;react(3,.62);note([784,880],.04)}});
+
+let tour=null;
+const tip=document.createElement("div");
+tip.style.cssText="position:absolute;z-index:15;border-radius:50%;pointer-events:none;border:.2cqw solid #144231;background:rgba(255,253,225,.8);box-shadow:0 .22cqw .29cqw #1237292f;width:3.1cqw;height:3.1cqw;opacity:0;translate:-50% -50%";
+stage.append(tip);
+function leaveTour(){
+ if(tour){
+   if(hold&&hold.id===-4)releaseHand(true);
+   pen=null;tip.style.opacity=0;tour=null;
+ }
+}
+function launchTour(){
+ stop();start();react(2,.37);stage.classList.add("demoplay");
+ note([523.25,659.25,783.99,1046.5],.044,.16);
+ tour={start:now(),step:0,heart:false};
+}
+function showcase(ms){
+ const t=(ms-tour.start)/1000;
+ const u=(a,b)=>curve((t-a)/(b-a));
+ const center=(id)=>{
+   const b=$(id).getBoundingClientRect(),v=stage.getBoundingClientRect();
+   return [(b.x+b.width*.5-v.x)/v.width,(b.y+b.height*.44-v.y)/v.height]
+ };
+ if(t<1.84&&t>=1.41)tour.go=center("go");
+ if(t>=4.78&&t<=5.13)tour.first=center("color0");
+ const [gx,gy]=tour.go||[.119,.529],[ax,ay]=tour.first||[.789,.218];
+ const pointer=(x,y,o,down)=>{
+    css(tip,x,y);tip.style.opacity=clamp01(o);tip.style.scale=down?".81":"1.07"
+ };
+ const finger=(begin,end,zone,x,y,i=-1)=>{
+   if(t>=begin&&t<end){
+      if(!hold)startHand(-4,x,y,zone,i);
+      moveHand(x,y,ms);
+      pointer(x,y,1,true)
+   }else if(hold&&t>=end&&hold.zone===zone)releaseHand()
+ };
+ if(t>=15){stop();start();return}
+ if(t>=1.85&&tour.step<1){tour.step=1;tap()}
+ if(t>=3.92&&tour.step<2){tour.step=2;if(hold)releaseHand();else pick()}
+ if(t>=6.01&&tour.step<3){tour.step=3;if(hold)releaseHand();else choose(0)}
+ if(t>=8.74&&tour.step<4){tour.step=4;choose(1)}
+ if(t>=11.42&&tour.step<5){tour.step=5;choose(2)}
+ tip.style.opacity=0;
+ if(t<1.5){
+   finger(.12,1.21,"mane",.412+.105*Math.sin(u(.12,1.19)*Math.PI*2),.216+.045*Math.sin(t*6));
+ }
+ if(t>=1.43&&t<2.04)pointer(gx,gy+.06*(1-u(1.43,1.8)),u(1.43,1.68)-u(1.87,2.04),t>1.78);
+ if(t>2.34&&t<2.79)pointer(.187,.663,u(2.34,2.76),false);
+ if(t>=2.79&&t<3.92){
+   const q=u(2.79,3.6);
+   finger(2.79,3.92,"foot",.187-.032*q,.663-.086*q);
+ }
+ if(t>=4.82&&t<5.1)pointer(ax,ay,u(4.82,5.08),false);
+ if(t>=5.1&&t<6.01){
+   const q=u(5.1,5.89);
+   finger(5.1,6.01,"lip",ax+(.436-ax)*q,ay+(.382-ay)*q-.045*Math.sin(Math.PI*q),0);
+   tip.style.opacity=.44
+ }
+ if(t>=6.87&&t<8.21){
+   const q=u(6.87,8.16),a=q*Math.PI*2+Math.PI;
+   if(!tour.heart){tour.heart=true;pen={key:-4,path:""}}
+   const b=paper.getBoundingClientRect(),v=stage.getBoundingClientRect();
+   const x=b.left+b.width*(.5+.225*Math.sin(a)**3),y=b.top+b.height*(.458-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.025);
+   trace({clientX:x,clientY:y});
+   pointer((x-v.left)/v.width,(y-v.top)/v.height,1-u(8.05,8.21),true)
+ }else if(tour.heart&&pen){pen=null;note([659.25,880],.035)}
+ if(t>8.37&&t<8.93)pointer(center('color1')[0],center('color1')[1]+.044*(1-u(8.37,8.74)),u(8.36,8.63)-u(8.74,8.93),t>8.67);
+ if(t>=9.43&&t<11.05)finger(9.43,10.81,"tail",.817-.037*Math.sin(u(9.43,10.75)*6.28),.683-.165*Math.sin(u(9.43,10.79)*5.24));
+ if(t>11.04&&t<11.64)pointer(center('color2')[0],center('color2')[1]+.046*(1-u(11.04,11.42)),u(11.04,11.33)-u(11.43,11.64),t>11.34);
+ if(t>12.62&&t<14.3)finger(12.62,13.6,"body",.51,.615+.068*u(12.7,13.4))
+}
+
+
+function init3d(){
+ let gl=screen3d.getContext("webgl2",{alpha:false,antialias:true,preserveDrawingBuffer:studio,powerPreference:"high-performance"});
+ if(!gl){fallback();return}
+ const pg=gl.createProgram();
+ function shader(type,src){
+ const s=gl.createShader(type);
+ gl.shaderSource(s,"#version 300 es\nprecision highp float;\nprecision highp int;\n"+src);
+ gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(pg,s)}
+ shader(gl.VERTEX_SHADER,"uniform float t;\nuniform vec4 pose;\nout vec2 at;\nconst float S=1728./1448.;\nuniform int layer,stance;\nuniform sampler2D pic;\nout vec2 tex;\nout float glint;\nout float opacity;\nconst float tau=6.283185307;\nfloat hash(float p){return fract(sin(p*41.234)*2306.4433);}\nmat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}\nfloat bulge(vec2 uv,vec2 center,vec2 radii){vec2 p=(uv-center)/radii;return sqrt(max(0.,1.-dot(p,p)));}\nvec3 swing(vec3 x,vec3 axis,float a){\n    float co=cos(a);return x*co+cross(axis,x)*sin(a)+axis*dot(x,axis)*(1.-co);\n}\nvec3 arc(vec3 a,vec3 b,vec3 c,float f){return mix(mix(a,b,f),mix(b,c,f),f);}\n// One body frame drives the shoulder, pelvis, anchored pasterns and loose heel.\n// Coordinates here are in the 1448 by 1086 reference stage, with depth toward the lens.\nuniform vec4 trunk,skull,spring,extra;\nvec3 bodyRig(vec3 q,vec2 bind,float freeHoof){\n float x=bind.x,y=bind.y;\n float hind=smoothstep(700.,916.,x)*smoothstep(420.,673.,y);\n float tailW=smoothstep(965.,1069.,x)*(1.-smoothstep(853.,973.,y));\n float leg=smoothstep(717.,1010.,y)*(1.-tailW);\n vec2 load=mix(trunk.xy,trunk.zw,hind);\n float bend=4.*leg*(1.-leg);\n float hipAngle=mix(.34,-.36,hind);\n float depth=bulge(bind,vec2(771.,693.),vec2(181.,106.));\n float yaw=.00155*(trunk.z-trunk.x);\n vec3 pivot=vec3(771.,682.,0.);\n vec3 torso=vec3(q.xy,max(q.z,106.*depth));\n vec3 turn=swing(torso-pivot,vec3(0.,1.,0.),yaw)+pivot;\n q.x+=(turn.x-torso.x)*depth;\n q.z+=depth*turn.z*.32;\n q.xy+=load*(1.-leg*(1.-freeHoof));\n q.x+=bend*(load.y*hipAngle+spring.z*mix(14.,-21.,hind))*(1.-freeHoof);\n q.z+=bend*spring.z*28.;\n // The hooves leave the ground a fraction apart. The forelegs fold under the chest.\n q.x+=spring.y+leg*(spring.z*mix(13.,-17.,hind)+spring.w*49.);\n q.y-=spring.x+leg*(spring.z*mix(14.,23.,hind)+spring.w*mix(-28.,28.,hind));\n q.y+=spring.z*22.*(1.-smoothstep(170.,550.,bind.y));\n return q;\n}\nvec3 cranialRig(vec3 p,vec2 v){\n float neck=(1.-smoothstep(486.,686.,v.y))*smoothstep(146.,303.,v.x)\n        *(1.-smoothstep(1000.,1190.,v.x));\n if(neck<.001)return p;\n float crown=1.-smoothstep(.0,1.,length((v-vec2(752.,329.))/vec2(281.,226.)));\n float snout=1.-smoothstep(.05,1.,length((v-vec2(846.,407.))/vec2(178.,153.)));\n float dep=94.*crown+71.*snout;\n vec3 pivot=vec3(682.,392.,0.);\n vec3 r=vec3(p.xy,max(dep,p.z))-pivot;\n vec3 h=swing(r,normalize(vec3(-.14,.09,1.)),skull.z*neck);\n h=swing(h,vec3(0.,1.,0.),skull.w*neck);\n vec2 offset=skull.xy*neck;\n offset.x-=71.*neck*skull.w;\n // Flick the near ear around its base, pulling a little tuft of wool with it.\n float ear=bulge(v,vec2(610.,248.),vec2(91.,91.));\n vec3 root=vec3(640.,286.,20.)-pivot;\n h=root+swing(h-root,normalize(vec3(.29,.12,1.)),.25*pose.x*ear*ear);\n return pivot+h+vec3(offset,0.);\n}\n\n\n// Paired forelegs use the same connected surface as the shoulders. \n// The fetlocks trail the knees as the pony lifts its forequarters.\nuniform vec4 response;\nvec3 foldLegs(vec3 q,vec2 bind){\n float lift=clamp(pose.y,.0,1.06);\n float inside=1.-smoothstep(762.,781.,bind.x);\n float reach=smoothstep(676.,964.,bind.y)*inside;\n float stride=(.22+.083*extra.y)*lift;\n vec3 pivot=vec3(655.,737.,0.);\n vec3 r=q-pivot;\n float f=lift*reach;\n r=swing(r,normalize(vec3(.92,.04,.5)),.36*f);\n vec3 knee=vec3(-25.,131.,38.);\n float fold=smoothstep(812.,921.,bind.y);\n r=knee+swing(r-knee,normalize(vec3(-.9,.07,-.33)),(.31+.11*extra.y)*f*fold);\n r.xy+=vec2(-52.-11.*extra.y+response.z*.70,-58.+9.*extra.y)*f;\n r.xy+=vec2(-21.*f,7.*f)*sin(3.14159*fold);\n return pivot+r;\n}\n// Joint positions on the four complete camera views, in reference pixels.\nvoid perform(vec2 v, float T, bool strand, float seed, float tip, vec3 flutter){\n bool front=stance==1, paw=stance==2, air=stance==3, wind=stance==4;\n vec2 head=front?vec2(628.,353.):paw?vec2(474.,390.):air?vec2(733.,358.):vec2(720.,331.);\n vec2 muzzle=front?vec2(631.,415.):paw?vec2(389.,450.):air?vec2(858.,408.):vec2(926.,314.);\n vec2 shoulder=front?vec2(631.,709.):paw?vec2(580.,661.):air?vec2(701.,652.):vec2(703.,691.);\n vec2 dock=front?vec2(890.,655.):paw?vec2(889.,583.):air?vec2(1020.,573.):vec2(969.,664.);\n vec2 ear=front?vec2(490.,229.):paw?vec2(574.,257.):air?vec2(627.,214.):vec2(600.,245.);\n vec2 delta=v-head;\n vec3 p=vec3(v,0.);\n float radius=length(delta),dist=clamp(radius/412.,.0,1.);\n float mask=1.-smoothstep(431.,shoulder.y+2.,v.y);\n float back=smoothstep(shoulder.x+12.,dock.x,v.x)*smoothstep(360.,shoulder.y-16.,v.y);\n float cloth=bulge(v,(shoulder+dock)*.5,vec2(220.,128.));\n p.z+=cloth*117.;\n vec3 spine=vec3((shoulder+dock)*.5,0.);\n p=spine+swing(p-spine,vec3(0.,1.,0.),.0015*(trunk.z-trunk.x)*cloth);\n float tuft=smoothstep(dock.x+3.,dock.x+108.,v.x-.24*max(0.,v.y-dock.y-110.))*\n    smoothstep(dock.y-(front?191.:329.),dock.y-(front?54.:129.),v.y)*\n    (1.-smoothstep(dock.y+(air?89.:263.),dock.y+(air?218.:420.),v.y))*smoothstep(dock.x+6.+.31*max(0.,v.y-dock.y),dock.x+142.+.39*max(0.,v.y-dock.y),v.x);\n float neck=mask*(1.-smoothstep(head.x+318.,head.x+437.,v.x))*(1.-tuft);\n float rootOn=paw?smoothstep(499.,603.,v.y)*(1.-smoothstep(765.,859.,v.y))*(1.-smoothstep(398.,539.,v.x)):0.;\n float y=clamp((v.y-shoulder.y-27.)/(air?245.:326.),0.,1.);\n float stand=smoothstep(0.,1.,y)*(1.-tuft)*(1.-rootOn);\n float action=(air?.26:1.)*smoothstep(shoulder.y-25.,shoulder.y+251.,v.y)*(1.-smoothstep(shoulder.x+26.,shoulder.x+97.,v.x))*(1.-tuft);\n float lift=clamp(pose.y,0.,1.);\n float bend=4.*stand*(1.-stand);\n vec2 load=mix(trunk.xy,trunk.zw,max(back,tuft));\n p.xy+=load*(1.-stand);\n p.x+=bend*(mix(.31,-.32,back)*load.y+spring.z*mix(14.,-19.,back));\n p.z+=bend*28.*spring.z;\n if(paw){\n    vec3 shoulder3=vec3(542.,656.,0.);\n    vec3 knee3=vec3(399.,699.,19.);\n    p=shoulder3+swing(p-shoulder3,normalize(vec3(-.13,.54,1.)),rootOn*(.196*lift+.013*sin(T*3.)));\n    p=knee3+swing(p-knee3,normalize(vec3(.7,.4,1.)),rootOn*(.16*lift+.065*extra.y));\n    p.xy+=rootOn*vec2(response.z*1.65+11.*lift,-14.*lift);\n }else{\n    vec3 fore=vec3(shoulder,0.);\n    vec3 knee=fore+vec3(-38.,137.,48.);\n    p=fore+swing(p-fore,normalize(vec3(1.,.045,.43)),.38*action*lift);\n    p=knee+swing(p-knee,normalize(vec3(-.86,.24,-.29)),.34*action*y*lift);\n    p.xy+=action*lift*vec2(-31.-12.*extra.y+response.z,-54.);\n }\n if(tuft>.0){\n    vec3 base=vec3(dock+load,0.);\n    vec2 tail=v-dock;\n    float u=clamp(length(tail)/384.,0.,1.);\n    float hairs=bulge(tail,vec2(206.,air?-63.:35.),vec2(203.,223.));\n    float breeze=.149*sin(2.*T-2.05*u+.4)+.04*sin(4.*T-2.2*u+v.y*.008);\n    float wave=mix(pose.z,pose.w,smoothstep(.05,1.,u))*.79+extra.z*.0019;\n    float yaw=.118*sin(T*2.+.82-1.4*u)+.16*pose.z;\n    vec3 q=p-base;\n    q.z+=tuft*(hairs*107.+9.*sin(v.x*.032+v.y*.04));\n    q=swing(q,normalize(vec3(-.2,.13,1.)),tuft*(wave+breeze)*(u*.51+.49));\n    q=swing(q,vec3(0.,1.,0.),yaw*tuft);\n    p=base+q;\n    glint+=tuft*hairs*(.042*sin(T*2.-u)+.037*abs(wave));\n }\n if(neck>.0){\n    float curl=neck*smoothstep(93.,223.,radius)*max(1.-smoothstep(205.,331.,v.y),front?smoothstep(106.,210.,abs(delta.x)):smoothstep(27.,150.,(paw?1.:-1.)*delta.x));\n    float angle=atan(delta.y,delta.x+.00001);\n    float brush=1.-smoothstep(80.,234.,length(v-response.yw));\n    float sway=.049*sin(T*3.+1.97*dist+angle)+.015*cos(T*5.-2.7*dist+angle*3.);\n    float flow=sway*(wind?1.36:1.)+extra.x*(dist+.83*brush);\n    float faceDepth=115.*(1.-smoothstep(.0,1.,length(delta/vec2(229.,205.))));\n    vec2 d=v-muzzle;\n    float muzzleW=1.-smoothstep(.11,1.,length(d/vec2(124.,96.)));\n    vec3 axis=vec3(head+trunk.xy,0.);\n    vec3 q=p-axis;\n    q.z+=neck*(faceDepth+93.*muzzleW)+curl*80.;\n    q=swing(q,normalize(vec3(.29,.22,1.)),flow*curl);\n    q=swing(q,vec3(0.,1.,0.),.123*sin(T*2.-dist*1.79+angle)*curl);\n    q.xy+=curl*(delta*(.021*sin(4.*T+2.*angle-dist*3.)+extra.w*.0022)+vec2(brush*extra.x*120.,extra.w*dist));\n    vec3 e=vec3(ear-head,0.);\n    float rim=bulge(v,ear,vec2(86.,91.));\n    q=e+swing(q-e,normalize(vec3(.28,-.21,1.)),.25*pose.x*rim*rim);\n    q=swing(q,normalize(vec3(-.176,.096,1.)),skull.z*neck*(front?.91:.84));\n    q=swing(q,vec3(0.,1.,0.),skull.w*neck);\n    p=axis+q;\n    p.xy+=neck*(skull.xy-vec2(67.*skull.w,0.));\n    p.xy+=muzzleW*(vec2(paw?-6.:5.,5.)+d*.11)*response.x;\n    glint+=curl*(.025*sin(T*3.-angle)+.036*abs(flow));\n }\n // Ballistic flight plus secondary leg follow-through.\n p.x+=spring.y+stand*(spring.z*mix(13.,-17.,back)+spring.w*46.);\n p.y+=air?64.-spring.x*1.26:spring.z*19.*mask-spring.x;\n p.y-=stand*(spring.z*mix(13.,21.,back)+spring.w*mix(-24.,23.,back));\n p.y+=max(.0,18.-p.y)*.92*(1.-smoothstep(21.,189.,v.y));\n p.y=mix(v.y,p.y,smoothstep(0.,34.,v.y));\n float bound=smoothstep(0.,96.,v.x)*(1.-smoothstep(1381.,1448.,v.x));\n p.xy=mix(v,p.xy,bound);\n if(strand){\n    opacity=(.042+.123*seed)*sin(tip*3.141593);\n    p+=flutter;p.z+=3.2;glint+=.042;\n }\n at=p.xy;\n gl_Position=vec4(p.x/724.-1.,1.-p.y/543.,-p.z/620.,1.);\n}\n\nvoid main(){\n int id=gl_VertexID;\n bool strand=layer==2;\n if(layer==0){\n    vec2 ndc=vec2(float((id<<1)&2),float(id&2));\n    gl_Position=vec4(ndc*2.-1.,.95,1.);\n    tex=vec2(ndc.x,1.-ndc.y);at=tex*vec2(1448.,1086.);glint=0.;opacity=1.;return;\n }\n vec2 uv;float tip=0.,seed=0.;\n vec3 fOffset=vec3(0.);\n if(!strand){\n    int row=id/433;\n    uv=vec2(float(id-row*433),float(row))*4.;\n }else{\n    int j=id/10;\n    float i=float(j);\n    float u=hash(i+19.23),v=hash(i+826.58),w=hash(i+75.04),g=hash(i+141.1786);\n    seed=w;tip=float(id-j*10)/9.;\n    vec3 a,b,c;\n    float s=0.;\n    if(j<4700){\n        a=vec3(1094.+50.*u,803.+(v-.5)*63.,-11.);\n        b=vec3(1211.+212.*u,690.+149.*v,144.);\n        c=vec3(1197.+236.*u,1055.-231.*u*u+43.*(g-.5),25.);\n        s=.32+.39*v;\n    }else if(j<9500){\n        a=vec3(741.,286.,0.);\n        b=vec3(535.+143.*u,263.+305.*u,108.);\n        c=vec3(436.+270.*u,396.+409.*u+(g-.5)*58.,32.);\n        s=.28+.6*v;\n    }else{\n        a=vec3(757.+125.*u,254.,0.);\n        b=vec3(825.+170.*u,101.+178.*u,147.);\n        c=vec3(923.+264.*u,78.+239.*u+(g-.5)*83.,19.);\n        s=.25+.58*v;\n    }\n    float f=s+(.035+.085*w)*tip;\n    vec3 point=arc(a,b,c,f);\n    uv=point.xy;\n    fOffset=vec3(2.04*sin(7.*tip+4.*u+3.*t),1.83*cos(4.*tip+3.*t+2.*u),3.*sin(3.*tip))*tip*tip;\n }\n tex=uv/vec2(1728.,1296.);\n vec2 v=uv;\n vec3 p=vec3(uv,0.);\n glint=0.;\n opacity=1.;\n float T=t*tau/5.;\n if(stance!=0){\n    if(strand){\n       vec2 h=stance==1?vec2(628.,353.):stance==2?vec2(474.,390.):stance==3?vec2(733.,358.):vec2(720.,331.);\n       vec2 b=stance==1?vec2(890.,655.):stance==2?vec2(889.,583.):stance==3?vec2(1020.,573.):vec2(969.,664.);\n       vec2 coord=uv/S;\n       if(id<47000)coord=b+(coord-vec2(917.,679.))*vec2(1.04,.96)-vec2(0.,stance==3?158.:55.);\n       else coord=h+(coord-vec2(682.,392.))*vec2(stance==2?-.9:.9,.86);\n       v=clamp(coord,vec2(0.),vec2(1447.,1085.))*S;tex=v/vec2(1728.,1296.);\n    }\n    perform(v/S,T,strand,seed,tip,fOffset);return;\n }\n if(layer!=0){\n    \n    float pulse=min(1.,abs(extra.x)*5.);\n    if(v.x>1070.&&v.y>590.){\n        vec3 root=vec3(1098.,816.,0.);\n        float u=clamp(length((uv-root.xy)*vec2(1.,.69))/388.,0.,1.);\n        float attach=smoothstep(1115.,1247.,v.x-.33*max(v.y-861.,0.));\n        float e=bulge(uv,vec2(1302.,865.),vec2(221.,225.));\n        float wave=(mix(pose.z,pose.w,u)*.938+(.192-.22*abs(pose.w))*sin(2.*T-1.87*u)+.038*sin(4.*T-2.7*u)+extra.z*.0028);\n        float lift=smoothstep(.18,.8,u)*(.032*sin(T*4.+uv.y*.014-u)+.065*pose.w);\n        float z=e*81.+u*7.*sin(v.x*.05+v.y*.023);\n        vec3 r=vec3(v,z)-root;\n        vec3 a=normalize(vec3(-.13,.28,1.));\n        float f=attach*(.54+.46*u)*smoothstep(594.,682.,v.y)*(1.-smoothstep(1522.,1692.,v.x))*(1.-smoothstep(1088.,1224.,v.y));\n        vec3 q=swing(r,a,(wave+lift)*f);\n        q=swing(q,vec3(0.,1.,0.),f*(.15*sin(2.*T-1.21*u+.67)+.159*pose.z+.08*pose.w));\n        p=q+root;\n        p.y=mix(p.y,v.y,smoothstep(1066.,1222.,v.y));\n        glint=f*e*(.033*sin(2.*T-u+1.3)+.042*pulse);\n    }else{\n        bool back=v.x<756.-.205*(v.y-573.);\n        vec3 root=vec3(743.,311.,0.);\n        vec2 delta=v-root.xy;\n        float d=length(delta);\n        float dist=clamp(d/494.,.0,1.);\n        float s=1.-smoothstep(634.,751.,v.x);\n        float top=1.-smoothstep(291.,394.,v.y);\n        float rim=max(s,top);\n        float edge=1.-smoothstep(670.,737.,v.x);\n        rim*=smoothstep(78.,269.,d);\n        float bound=max(1.-smoothstep(370.,468.,v.y),1.-smoothstep(644.,730.,v.x));\n        rim*=bound*(1.-smoothstep(774.,880.,v.y))*smoothstep(.0,72.,v.y)*smoothstep(238.,408.,v.x)*(1.-smoothstep(1220.,1370.,v.x));\n        float u=clamp((v.x-382.)/828.,0.,1.);\n        float h0=bulge(v,vec2(666.,453.),vec2(299.,443.));\n        float h1=bulge(v,vec2(895.,273.),vec2(375.,249.));\n        float z=118.*max(h0,h1)+8.*cos(v.x*.052+v.y*.021);\n        vec3 r=vec3(v,z)-root;\n        float phi=atan(delta.y,delta.x);\n        float flow=.053*sin(3.*T+dist*2.64+1.15*u)+.016*cos(5.*T+phi*4.1-dist*2.3)+extra.x*dist*1.14;\n        vec3 q=swing(r,normalize(vec3(.29,.32,1.)),flow*rim);\n        q=swing(q,vec3(.0,1.,0.),.122*sin(2.*T-dist*1.66+phi)*rim);\n        q+=vec3(.9*delta.x,delta.y,0.)*rim*(.027*sin(4.*T-3.1*dist+phi*2.)+extra.w*.0028*dist);\n        p=q+root;\n        p.y+=rim*extra.w*dist;\n        glint=rim*max(h0,h1)*(.021*sin(3.*T+1.4*u-phi)+.032*pulse);\n    }\n    p/=S;\n    p=cranialRig(p,v/S);\n    p=bodyRig(p,v/S,0.);\n    p=foldLegs(p,v/S);\n    vec2 rel=v/S-vec2(845.,407.);\n    float muzzle=1.-smoothstep(.12,1.,length(rel/vec2(116.,94.)));\n    p.xy+=muzzle*(vec2(9.,5.)+rel*.093)*response.x;\n    float hair=(1.-smoothstep(127.,227.,length(v/S-response.yw)))*(1.-smoothstep(593.,683.,v.y/S));\n    p.xy+=hair*extra.x*vec2(86.,24.);\n    float quiet=smoothstep(0.,355.,v.x)*(1.-smoothstep(1490.,1728.,v.x));\n    p.x=mix(v.x/S,p.x,quiet);\n    p.y=mix(v.y/S,p.y,quiet);\n    // Room for the forelock during a jump, with a fixed high edge on the backdrop.\n    float room=1.-smoothstep(12.,218.,v.y/S);\n    p.y+=room*max(0.,20.-p.y)*.89;\n    p.y=mix(v.y/S,p.y,smoothstep(.0,34.,v.y/S));\n    float ceiling=1.-smoothstep(20.,184.,v.y/S);\n    p.y+=ceiling*max(.0,14.-p.y)*.87;\n    p*=S;\n    glint+=.015*skull.z*bulge(v,vec2(983.,446.),vec2(193.,130.));\n    if(strand){\n        opacity=(.044+.165*seed)*sin(tip*3.141593);\n        p+=fOffset;\n        p.z+=4.;\n        glint+=.031+.023*seed;\n    }\n }\n at=p.xy/S;\n gl_Position=vec4(p.x/864.-1.,1.-p.y/648.,-p.z/600.,1.);\n}\n");shader(gl.FRAGMENT_SHADER,"uniform sampler2D pic;\nuniform int layer,stance;\nuniform vec4 pose;\nin vec2 tex;\nin vec2 at;\nin float glint;\nin float opacity;\nout vec4 color;\nconst vec2 paper=vec2(1448.,1086.);\nvec3 fabric(vec2 xy){return textureLod(pic,xy/paper,.12).rgb;}\n// Input p is in the original 1448 x 1086 texture, top-left origin.\n// face.xy = lid closures, face.z = horizontal gaze, face.w = smirk.\n// Preserve the mesh's native filtering at all branches, even on a mipmapped texture.\nvec3 ponyFabric(vec2 p, vec2 dx, vec2 dy) {\n    return textureGrad(pic,p/vec2(1448.0,1086.0),dx,dy).rgb;\n}\nvec3 ponyEyes(vec2 p, vec3 rgb, vec4 face) {\n    vec2 dx=dFdx(p)/vec2(1448.0,1086.0);\n    vec2 dy=dFdy(p)/vec2(1448.0,1086.0);\n    float x = p.x;\n    float y = p.y;\n    if (face.w > 0.0 && x > 788.0 && x < 909.0 && y > 404.0 && y < 467.0) {\n        float a = clamp(face.w,0.0,1.0) * smoothstep(404.0,427.0,y) * (1.0-smoothstep(444.0,467.0,y));\n        float t = (x-790.0)*0.030;\n        float cheek = exp(-t*t)*smoothstep(788.0,804.0,x);\n        float corner = smoothstep(857.0,903.0,x)*(1.0-smoothstep(901.0,909.0,x));\n        float up = 11.8*cheek + 1.4*corner - 0.55*smoothstep(812.0,845.0,x)*(1.0-smoothstep(858.0,888.0,x));\n        return ponyFabric(p + a*vec2(1.8*cheek,up),dx,dy);\n    }\n    bool nearEye = x > 722.0 && x < 808.0;\n    bool farEye = x > 856.0 && x < 887.0;\n    if ((!nearEye && !farEye) || y < 322.0 || y > 375.0) return rgb;\n    float blink = clamp(nearEye ? face.x : face.y,0.0,1.0);\n    float gaze = clamp(face.z,-1.0,1.0);\n    if (blink <= 0.0 && gaze == 0.0) return rgb;\n    // Asymmetric arcs project the two different eye sockets in three-quarter view.\n    float base,depth,drop;\n    if (nearEye) {\n        base = 333.56 - 0.006*(x-768.0);\n        float u = (x-769.0)/(x<769.0?38.1:34.65);\n        depth = 27.85*pow(max(0.0,1.0-u*u),x<769.0?0.58:0.43);\n        float arc = abs((x-768.5)/(x<768.5?46.5:39.5));\n        drop = 22.6*pow(max(0.0,1.0-pow(arc,x<768.5?2.25:2.54)),0.93);\n    } else {\n        base = 332.57;\n        float u = (x-877.2)/(x<877.2?18.4:7.91);\n        depth = 24.15*(u<0.0 ? 1.0-pow(clamp(-u,0.0,1.0),1.62) : pow(max(0.0,1.0-u*u),0.42));\n        float arc = abs((x-877.0)/(x<877.0?20.0:9.15));\n        drop = 19.7*pow(max(0.0,1.0-pow(arc,x<877.0?1.64:2.08)),0.90);\n    }\n    float travel = drop*blink;\n    float lift = max(depth-drop+0.55,0.0)*blink*smoothstep(0.0,5.0,depth);\n    float d = y-base-travel;\n    float sy = y+lift*smoothstep(base+0.23*depth,base+0.75*depth+0.5,y)*(1.0-smoothstep(base+depth,base+depth+10.0,y));\n    float sx = x;\n    if (gaze != 0.0 && sy > base && sy < 360.0) {\n        if (nearEye) {\n            float below = max(0.0,sy-336.0);\n            float left = 731.5+below*(0.27+0.023*below);\n            float right = 801.0 - 0.60*max(0.0,sy-343.0);\n            float shift = 13.0*gaze;\n            float row = sy-338.0;\n            float rad = sqrt(max(0.0,190.0-row*row))+0.9;\n            float center = 762.58+shift;\n            float f = clamp(min((x-left)/max(1.0,center-rad-left),(right-x)/max(1.0,right-center-rad)),0.0,1.0);\n            f *= 1.0-smoothstep(350.0,360.0,sy);\n            sx -= shift*f;\n        } else {\n            float below = max(0.0,sy-333.0);\n            float left = 859.25+below*(0.31+0.015*below);\n            float right = 884.8 - 0.12*below;\n            float shift = gaze*(gaze>0.0?3.35:2.3);\n            float f = clamp(min((x-left)/max(3.0,7.0+shift-0.25*below),(right-x)/max(1.0,10.0-shift)),0.0,1.0);\n            f *= 1.0-smoothstep(341.0,348.0,sy);\n            sx -= shift*f;\n        }\n    }\n    if (travel<0.001 && lift<0.001 && abs(sx-x)<0.001) return rgb;\n    vec3 eye = mix(ponyFabric(vec2(x,sy),dx,dy),ponyFabric(vec2(sx,sy),dx,dy),smoothstep(base+0.8,base+2.15,sy));\n    if (travel<0.001 || d>8.0 || y<base-8.0) return eye;\n    // Preserve the original lacquered lash by carrying its narrow highlight with the lid.\n    float stretch = clamp((y-base+8.0)/(travel+4.85),0.0,1.0);\n    float lidY = min(base+0.32,y-travel*stretch);\n    vec3 cover = ponyFabric(vec2(x,lidY),dx,dy);\n    float amount = smoothstep(0.0,3.2,travel);\n    float height = clamp((y-base+3.2)/(travel+3.2),0.0,1.0);\n    cover *= 1.0+amount*(0.052*sin(3.14159*height)-0.13*height*height);\n    float lineY = base + clamp(d,-3.25,0.80);\n    vec3 lash = ponyFabric(vec2(x,lineY),dx,dy);\n    vec3 lid = mix(cover,lash,smoothstep(-3.4,-1.4,d));\n    float shadow = 1.0-0.49*amount*exp(-max(0.0,d-0.5)*0.59);\n    vec3 painted = mix(lid,eye*shadow,smoothstep(0.5,2.8,d));\n    return mix(eye,painted,smoothstep(0.0,1.65,travel));\n}\n\nuniform vec4 face,spring;\n\n// Fixed studio plane from two edge samples. The hooves cast a contact shadow,\n// shortened and softened as the pony pushes away from the floor.\nvec3 ground(vec2 p){\n float x=clamp(p.x/1448.,0.,1.),v=clamp(p.y,3.,1080.)/1086.;\n vec3 l=textureLod(pic,vec2(stance==0?.153:.034,v),3.3).rgb;\n vec3 r=textureLod(pic,vec2(stance==0?.94:.98,v),3.3).rgb;\n vec3 studio=mix(l,r,smoothstep(.08,.92,x));\n float f=1.-smoothstep(702.,850.,p.x);\n float h=clamp(spring.x*.016+pose.y*f,.0,1.0);\n vec2 q=(p-vec2((stance==3?814.:697.)+.6*spring.y,stance==3?1012.:1038.))/vec2(388.+64.*h,10.+6.*h);\n studio-=(stance==0||stance==3?.28-.121*h:.0)*exp(-dot(q,q))*vec3(1.,1.,1.03);\n return studio;\n}\nfloat cloth(vec2 p,vec3 rgb){\n vec2 d=vec2(rgb.g-rgb.r,rgb.g-rgb.b)*255.;\n float bgGap=length((d-vec2(3.,37.))*vec2(1.66,.8));\n float matte=smoothstep(6.4,13.3,bgGap);\n float toes=smoothstep(870.,997.,p.y);\n float side=smoothstep(10.,21.,abs(d.x));\n float shine=smoothstep(.825,.94,rgb.r);\n float far=1.-smoothstep(748.,778.,p.x);\n float height=mix(mix(1036.,1047.,smoothstep(850.,866.,p.x)),\n                  mix(1040.,1052.2,smoothstep(589.,595.,p.x)),far);\n float heel=1.-smoothstep(height-1.,height+1.,p.y);\n float legShade=max(side,shine)*heel;\n matte=mix(matte,legShade,toes);\n float neck=smoothstep(602.,634.,p.x)*(1.-smoothstep(702.,736.,p.x))*smoothstep(321.,450.,p.y)*(1.-smoothstep(704.,759.,p.y));\n return max(matte,neck);\n}\n// The eyelash is the local horizontal axis. All coordinates are in source texels.\nvec3 extraEyes(int poseIndex, vec2 p, vec3 rgb, vec4 face) {\n    const vec2 size = vec2(1448.0,1086.0);\n    vec2 dx = dFdx(p)/size, dy = dFdy(p)/size;\n    if (poseIndex < 1 || poseIndex > 3 || p.y < 295.0 || p.y > 426.0) return rgb;\n    bool first = (poseIndex == 1 && p.x < 636.0) || (poseIndex == 2 && p.x > 390.0);\n    float blink = clamp(first ? face.x : face.y,0.0,1.0);\n    float gaze = clamp(face.z,-1.0,1.0);\n    if (blink == 0.0 && gaze == 0.0) return rgb;\n\n    vec2 origin;\n    float slope;\n    if (poseIndex == 1) {\n        origin = first ? vec2(576.0,322.85) : vec2(700.0,344.89);\n        slope = first ? 0.177 : 0.181;\n    } else if (poseIndex == 2) {\n        origin = first ? vec2(453.0,348.38) : vec2(345.0,377.0);\n        slope = first ? -0.266 : -0.290;\n    } else {\n        origin = vec2(892.0,333.43);\n        slope = -0.040;\n    }\n    vec2 tangent = normalize(vec2(1.0,slope));\n    vec2 down = vec2(-tangent.y,tangent.x);\n    float x = dot(p-origin,tangent), y = dot(p-origin,down);\n    if (abs(x) >= 51.0 || y <= -10.0 || y >= 44.0) return rgb;\n\n    // Measured socket depth, independent left/right radii and lid endpoints.\n    vec4 socket, lid;\n    vec2 powers;\n    if (poseIndex == 1 && first) {\n        socket = vec4(3.0,41.3,38.6,31.8);\n        lid = vec4(1.0,48.5,47.0,25.0);\n        powers = vec2(0.50,0.425);\n    } else if (poseIndex == 1) {\n        socket = vec4(6.0,41.5,33.9,33.0);\n        lid = vec4(4.0,46.0,43.0,25.6);\n        powers = vec2(0.54,0.412);\n    } else if (poseIndex == 2 && first) {\n        socket = vec4(-10.0,33.5,46.8,31.7);\n        lid = vec4(-7.0,43.0,51.0,25.4);\n        powers = vec2(0.38,0.54);\n    } else if (poseIndex == 2) {\n        socket = vec4(-6.6,11.3,27.5,30.5);\n        lid = vec4(-5.8,13.7,30.5,23.7);\n        powers = vec2(0.32,0.82);\n    } else {\n        socket = vec4(3.0,24.4,16.7,30.3);\n        lid = vec4(2.6,25.0,18.8,23.0);\n        powers = vec2(0.56,0.405);\n    }\n    float u = (x-socket.x)/(x<socket.x ? socket.y : socket.z);\n    float v = abs(x-lid.x)/(x<lid.x ? lid.y : lid.z);\n    if (v >= 1.0) return rgb;\n    float depth = socket.w*pow(max(0.0,1.0-u*u),u<0.0 ? powers.x : powers.y);\n    if (poseIndex == 2 && !first && u > 0.0)\n        depth = socket.w*pow(max(0.0,1.0-pow(u,1.12)),0.77);\n    float drop = lid.w*pow(max(0.0,1.0-pow(v,2.22)),0.90);\n    float travel = blink*drop;\n    float lift = blink*max(0.0,depth-drop+1.45)*smoothstep(0.0,7.0,depth);\n    // Ease out below the moving rim without folding the cheek into the lid.\n    float fade = depth + ((poseIndex == 2 && !first) ? 5.0 : 10.0);\n    fade = max(fade,drop+1.0+1.6*lift);\n    float sy = y + lift*smoothstep(0.16*drop,drop+0.6,y)*(1.0-smoothstep(drop+0.6,fade,y));\n    float d = y-travel;\n\n    // Keep the specular dot on the pupil. Stretch only the surrounding whites.\n    vec3 eye = rgb;\n    if (sy != y)\n        eye = textureGrad(pic,(p+down*(sy-y))/size,dx,dy).rgb;\n    if (gaze != 0.0 && sy > 0.0 && sy < 25.0) {\n        float shift, weight;\n        float q = max(0.0,sy-4.0);\n        if (poseIndex == 1 || (poseIndex == 2 && first)) {\n            float left = (first ? -36.0 : -33.0) + 0.024*q*q;\n            float right = (first ? 38.6 : 37.4) - 0.017*q*q;\n            float pupil = first ? 0.95 : 1.30;\n            shift = 13.2*gaze;\n            if (poseIndex == 2) {\n                left = -39.3 + 0.014*q*q;\n                right = 33.2 - 0.33*q - 0.015*q*q;\n                pupil = 4.25;\n                shift = (gaze<0.0 ? 14.0 : 10.7)*gaze;\n            }\n            float row = sy-6.75;\n            float rad = sqrt(max(0.0,153.0-row*row))+0.7;\n            float center = pupil+shift;\n            weight = min((x-left)/max(1.0,center-rad-left),(right-x)/max(1.0,right-center-rad));\n            weight = clamp(weight,0.0,1.0)*(1.0-smoothstep(19.0,25.0,sy));\n        } else if (poseIndex == 2) {\n            // This iris meets the inner canthus. Anchor the obscured edge.\n            shift = (gaze<0.0 ? 5.3 : 4.6)*gaze;\n            float right = 17.8 - 0.22*q - 0.026*q*q;\n            weight = min((x+15.7)/max(1.0,15.6+shift+0.02*q*q),(right-x)/max(1.0,7.8-shift));\n            weight = clamp(weight,0.0,1.0)*(1.0-smoothstep(16.5,21.5,sy));\n        } else {\n            shift = (gaze<0.0 ? 2.25 : 7.8)*gaze;\n            float left = -19.3 + 0.18*q + 0.005*q*q;\n            float row = (sy-6.3)*0.80;\n            float rad = sqrt(max(0.0,51.0-row*row))+0.42;\n            float center = -9.0+shift;\n            weight = min((x-left)/max(0.85,center-rad-left),(17.8-x)/max(1.0,17.8-center-rad));\n            weight = clamp(weight,0.0,1.0)*(1.0-smoothstep(15.3,21.0,sy));\n        }\n        if (weight > 0.0) {\n            vec2 src = p+down*(sy-y)-tangent*(shift*weight);\n            eye = mix(eye,textureGrad(pic,src/size,dx,dy).rgb,smoothstep(0.8,2.7,sy));\n        }\n    }\n    if (travel <= 0.0 || d >= 8.0) return eye;\n\n    // Carry the original green fabric and lacquered lash over the eye.\n    float stretch = clamp((y+10.0)/(travel+6.6),0.0,1.0);\n    vec3 cover = textureGrad(pic,(p-down*(travel*stretch))/size,dx,dy).rgb;\n    float a = smoothstep(0.0,3.0,travel);\n    float h = clamp((y+3.4)/(travel+3.4),0.0,1.0);\n    cover *= 1.0+a*(0.038*sin(3.141593*h)-0.11*h*h);\n    vec2 line = p+down*(clamp(d,-3.4,0.86)-y);\n    vec3 lash = textureGrad(pic,line/size,dx,dy).rgb;\n    if(poseIndex==1){\n        float rim=(1.0-smoothstep(.855,1.,v))*smoothstep(.4,3.,travel);\n        lash=mix(lash,vec3(.108,.103,.087),rim*.89);\n    }\n    vec3 upper = mix(cover,lash,smoothstep(-3.4,-1.5,d));\n    float shadow = 1.0-0.43*a*exp(-max(0.0,d-0.6)*0.62)*(1.0-smoothstep(6.0,8.0,d));\n    vec3 result = mix(upper,eye*shadow,smoothstep(0.6,2.8,d));\n    return mix(eye,result,smoothstep(0.0,1.65,travel));\n}\n\nvoid main(){\n    vec3 rgb=texture(pic,vec2(tex.x,tex.y)).rgb;\n    if(layer==2&&rgb.g-rgb.b<.035)discard;\n    float s=clamp((rgb.g-.15)*1.35,0.,1.);\n    vec2 pos=tex*paper;\n\n    if(layer==0){\n       color=vec4(ground(pos),1.);return;\n    }\n    if(layer==1){\n        vec3 plate=ground(pos);\n        float distanceFromBackdrop=length(rgb-plate);\n        float blend=smoothstep(.045,.16,distanceFromBackdrop);\n        float contact=smoothstep(901.,979.,pos.y);\n        float f=mix(blend,max(blend*step(pos.y,1008.),cloth(pos,rgb)),contact);\n        if(stance==0)rgb=ponyEyes(pos,rgb,face);\n        else{\n           rgb=extraEyes(stance,pos,rgb,face);\n           if(pos.y>270.&&pos.y<456.&&pos.x<940.&&pos.x>265.) blend=1.;\n           if(stance==3){\n              if(pos.y>957.){color=vec4(ground(at),1.);return;}\n              contact=0.;f=blend;\n           }else{contact=0.;f=blend;}\n        }\n        vec3 relit=rgb+(ground(at)-plate)*(1.-f);\n        rgb=mix(relit,mix(ground(at),rgb,f),contact);\n        if(stance>0){\n          float edge=1.-smoothstep(0.,38.,pos.y);\n          if(stance==3)edge=max(edge,smoothstep(876.,954.,pos.y));\n          edge=max(edge,1.-smoothstep(0.,118.,min(pos.x,1448.-pos.x)));\n          rgb=mix(rgb,ground(at),edge*(1.-smoothstep(.051,.172,distanceFromBackdrop)));\n        }\n    }\n    color=vec4(rgb*(1.+glint*s*.35),opacity);\n}\n");
+ gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg));
+ gl.useProgram(pg);
+ function ids(arr){let b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(arr),gl.STATIC_DRAW);return [b,arr.length]}
+ let list=[];
+ for(let y=0;y<324;y++)for(let x=0;x<432;x++){let n=y*433+x;list.push(n,n+1,n+433,n+433,n+1,n+434)}
+ const mesh=ids(list);list=[];
+ for(let j=0;j<14000;j++){for(let i=j*10;i<j*10+9;i++)list.push(i,i+1)}
+ const wisps=ids(list);
+ const textures=models.map(img=>{
+    let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D);
+    return tex;
+ });
+ tracker(gl,pg,mesh,wisps,textures,channels,screen3d);}
+
+function loop(draw){
+ let prev;
+ drawNow=function(ms){
+   let dt=prev==null?.016:Math.max(0,Math.min(.075,(ms-prev)*.001));
+   prev=ms;if(tour)showcase(ms);flightStep(ms);advance(ms,dt);
+   const a=poseAt(ms);
+   draw(ms,a);
+   if(stage.dataset.scene==="tap"){
+      const lift=a[1];
+      if(current===2)css($("hoof"),.185+(37*lift+m.side*60+a[4])/1448,.663-(76*lift-a[5])/1086);
+      else css($("hoof"),.388+(-82*lift+m.side*19+a[13])/1448,.945-(75*lift+a[12])/1086)
+   }
+   if(hold&&hold.zone==="lip")css($("aim"),nose()[0]+(a[4]+a[8]+78*a[11])/1448,nose()[1]+(a[5]+a[9]+[159,0,-88,115,160][current]*a[10])/1086);
+   if(hold&&hold.zone==="body")css($("charge"),hold.x,hold.y);
+   ++counter
+ };
+ drawNow(now());
+ if(!studio){
+   const frame=ms=>{
+     requestAnimationFrame(frame);
+     if(!document.hidden&&ms-prev>=(hold||ms-impact<1850||ms-cursor.seen<1800?9:24))drawNow(ms)
+   };
+   requestAnimationFrame(frame)
+ }
+}
+function fallback(){
+ if(state3d==="lite")return;
+ state3d="lite";screen3d.style.visibility="hidden";still.style.visibility="visible";
+ guide.textContent="轻量模式 · 拖动小马";
+ loop((ms,a)=>{
+   models[current].style.transformOrigin="52% 79%";
+   models[current].style.transform="scale(1.045) translate("+((a[4]+a[6]+a[8])*.032)+"%,"+((a[5]+a[9]-a[12]-a[1]*48)*.038)+"%) rotate("+((a[10]+a[2]*.31)*16)+"deg)"
+ })
+}
+function tracker(gl,pg,mesh,wisps,textures,channels,screen3d){
+ const stance=gl.getUniformLocation(pg,"stance");
+ const loc=channels.map(n=>gl.getUniformLocation(pg,n));
+ let t=gl.getUniformLocation(pg,"t"),layer=gl.getUniformLocation(pg,"layer");
+ function fit(){
+   const w=studio?1440:Math.min(1920,Math.max(832,Math.ceil(stage.clientWidth*devicePixelRatio*1.22/4)*4));
+   screen3d.width=w;screen3d.height=w*.75;
+   gl.viewport(0,0,screen3d.width,screen3d.height)
+ }
+ fit();window.addEventListener("resize",fit);if(window.ResizeObserver&&!studio)new ResizeObserver(fit).observe(stage);
+ gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ screen3d.addEventListener("webglcontextlost",fallback,{once:true});
+ state3d="live";
+ loop((ms,a)=>{
+   if(state3d!=="live")return;
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.bindTexture(gl.TEXTURE_2D,textures[current]);gl.uniform1i(stance,current);
+   loc.forEach((u,i)=>gl.uniform4fv(u,a.slice(i*4,i*4+4)));
+   gl.uniform1f(t,((ms-time0)*.001)%5);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh[0]);
+   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+   gl.uniform1i(layer,0);gl.drawArrays(gl.TRIANGLES,0,3);
+   gl.enable(gl.DEPTH_TEST);
+   gl.uniform1i(layer,1);gl.drawElements(gl.TRIANGLES,mesh[1],gl.UNSIGNED_INT,0);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,wisps[0]);
+   gl.enable(gl.BLEND);gl.depthMask(false);
+   gl.uniform1i(layer,2);gl.drawElements(gl.LINES,wisps[1],gl.UNSIGNED_INT,0);gl.depthMask(true);
+   if(!counter&&gl.getError()!==gl.NO_ERROR)throw Error("WebGL unavailable")
+ });
+ screen3d.style.visibility="visible";still.style.visibility="hidden"
+}
+Promise.all(models.map(img=>img.decode())).then(init3d).catch(err=>{stage.dataset.error=String(err);console.warn(err);fallback()});
+
+;(()=>{
+ const trigger=$("share"),panel=document.createElement("dialog");
+ const hosted=location.protocol==="https:",filename="MTYA_小马互动.html";
+ const address=hosted?location.href:"";
+ panel.id="ponyShare";
+ panel.setAttribute("aria-labelledby","ponyShareTitle");
+ panel.setAttribute("aria-describedby","ponyShareTip");
+ panel.innerHTML=`<div class="letter">
+ <button type="button" class="letter-close" aria-label="关闭分享" autofocus><svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+ <svg class="letter-stamp" viewBox="0 0 110 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M19 38 53 13Q57 10 61 13L96 38V67Q96 73 90 73H25Q19 73 19 67Z" fill="#f88198"/>
+ <rect x="30" y="18" width="55" height="47" rx="6" fill="#fffdf6" transform="rotate(5 57 42)"/>
+ <path d="M56 28C46 16 37 30 45 37C30 39 37 54 48 49C45 62 64 63 62 49C75 57 83 40 69 38C80 26 63 16 56 28Z" fill="#ffa4b7"/>
+ <circle cx="56" cy="38" r="6" fill="#ffeb90"/>
+ <path d="M19 38 57 57 96 38V67Q96 73 90 73H25Q19 73 19 67Z" fill="#ffbdc9"/>
+ <path d="M23 71 51 53Q57 49 63 53L92 71" fill="#ff9eae"/>
+ <path d="M8 15q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM94 3Q95 13 105 15 95 16 94 27 92 16 83 15 92 13 94 3Z" fill="#ffed99"/>
+ </svg>
+ <h2 id="ponyShareTitle">约个朋友来试色</h2>
+ <p id="ponyShareTip"></p>
+ <div class="share-actions">
+ <button id="sendPony" type="button" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg>分享给朋友</button>
+ <button id="keepPony" type="button"></button>
+ </div>
+ <input id="ponyAddress" type="text" readonly aria-label="分享网址" hidden>
+ <span class="share-note" role="status" aria-live="polite"></span>
+ </div>`;
+ document.body.append(panel);
+ const send=$("sendPony"),keep=$("keepPony"),manual=$("ponyAddress");
+ const note=panel.querySelector(".share-note");
+ $("ponyShareTip").textContent=hosted?"把链接发给朋友，点开就能和小马击掌、一起挑口红。":"把互动文件发给朋友。聊天窗口里可能玩不了，记得提醒朋友保存文件，用浏览器打开。";
+ keep.textContent=hosted?"复制链接":"保存互动文件";
+ let file;
+ function localFile(){
+   if(!file)file=new File([portableSource],filename,{type:"text/html"});
+   return file;
+ }
+ function payload(){
+   const title="MTYA · 约你一起试色";
+   return hosted?{title,url:address}:{title,files:[localFile()]};
+ }
+ function available(){
+   if(typeof navigator.share!=="function")return false;
+   if(typeof navigator.canShare!=="function")return hosted;
+   try{return navigator.canShare(payload())}catch{return false}
+ }
+ trigger.addEventListener("click",()=>{
+   stop();
+   note.textContent="";
+   manual.hidden=true;
+   send.hidden=!available();
+   panel.showModal();
+ });
+ panel.querySelector(".letter-close").onclick=()=>panel.close();
+ panel.addEventListener("click",e=>{if(e.target===panel)panel.close()});
+ panel.addEventListener("close",()=>trigger.focus({preventScroll:true}));
+ send.onclick=async()=>{
+   send.disabled=true;
+   note.textContent="";
+   try{
+     await navigator.share(payload());
+     panel.close();
+   }catch(error){
+     if(error.name!=="AbortError")note.textContent=hosted?"请复制链接发给朋友。":"请先保存互动文件，再发给朋友。";
+   }finally{send.disabled=false}
+ };
+ keep.onclick=async()=>{
+   if(hosted){
+     try{
+       await navigator.clipboard.writeText(address);
+       manual.hidden=true;
+       note.textContent="链接已复制，去聊天里粘贴吧。";
+     }catch{
+       manual.value=address;
+       manual.hidden=false;
+       manual.focus();
+       manual.select();
+       note.textContent="请复制上面的网址发给朋友。";
+     }
+     return;
+   }
+   try{
+     const data=file||new Blob([portableSource],{type:"text/html;charset=utf-8"});
+     const url=URL.createObjectURL(data);
+     const link=document.createElement("a");
+     link.href=url;
+     link.download=filename;
+     link.hidden=true;
+     panel.append(link);
+     link.click();
+     link.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+     note.textContent="在下载列表里找「"+filename+"」。";
+   }catch{
+     note.textContent="没能保存。也可以直接把打开的 HTML 文件发给朋友。";
+   }
+ };
+})();
+</script></body></html>
